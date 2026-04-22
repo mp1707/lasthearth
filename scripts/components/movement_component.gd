@@ -67,6 +67,14 @@ func try_dash() -> bool:
 	i_frames_started.emit(dash_duration)
 	return true
 
+func is_dashing() -> bool:
+	return _dash_time_left > 0.0
+
+func get_move_velocity() -> Vector2:
+	if _body == null:
+		return Vector2.ZERO
+	return _body.velocity
+
 func set_input_enabled(value: bool) -> void:
 	input_enabled = value
 	if not input_enabled and _body != null:

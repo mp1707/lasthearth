@@ -20,7 +20,7 @@
 - [x] **Phase 2** — Resource-Klassen-Skelett
 - [x] **Phase 3** — Komponenten-Bibliothek
 - [x] **Phase 4** — Welt & Kamera
-- [ ] **Phase 5** — Held-Bewegung (ohne Waffe)
+- [x] **Phase 5** — Held-Bewegung (ohne Waffe)
 - [ ] **Phase 6** — Schwert & Hero-Combat
 - [ ] **Phase 7** — Erster Gegner (Goblin)
 - [ ] **Phase 8** — Haus
@@ -130,11 +130,11 @@ _Bezug: A§2 (scenes/world), G§5 (Haus als Zentrum)._
 **Ziel:** Held auf der Map, bewegt sich, dashet, Kamera folgt.
 _Bezug: A§7, G§4._
 
-- [ ] `scenes/hero/Hero.tscn` — `CharacterBody2D` mit Sprite-Placeholder (32×32 Quadrat reicht)
-- [ ] Child-Nodes: HealthComponent, HitboxComponent, MovementComponent, WeaponHolder (leer), `Camera2D` (current, pixel-snap)
-- [ ] `scripts/state_machines/hero/` → States: `IDLE`, `MOVING`, `DASHING`, `HURT`, `DEAD`
-- [ ] StateMachine an Hero hängen, Startstate IDLE
-- [ ] Hero-Instanz in GameWorld platzieren
+- [x] `scenes/hero/Hero.tscn` — `CharacterBody2D` mit Sprite-Placeholder (32×32 Quadrat reicht)
+- [x] Child-Nodes: HealthComponent, HitboxComponent, MovementComponent, WeaponHolder (leer), `Camera2D` (current, pixel-snap)
+- [x] `scripts/state_machines/hero/` → States: `IDLE`, `MOVING`, `DASHING`, `HURT`, `DEAD`
+- [x] StateMachine an Hero hängen, Startstate IDLE
+- [x] Hero-Instanz in GameWorld platzieren
 
 **Spielbar-Check:** Play → Held bewegt sich mit WASD, dashet mit Shift (sichtbar durch kurzen Speed-Spike), Kamera folgt.
 

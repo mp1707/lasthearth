@@ -1,7 +1,25 @@
 [gd_scene format=3 uid="uid://c87yfwneksk8s"]
 
 [ext_resource type="PackedScene" uid="uid://bygeqbmdkiv6j" path="res://scenes/world/Map.tscn" id="1_gl70c"]
+[ext_resource type="PackedScene" uid="uid://dhgjue4m48obn" path="res://scenes/hero/Hero.tscn" id="2_5ci18"]
 
 [node name="Node2D" type="Node2D" unique_id=1396017050]
 
 [node name="Map" parent="." unique_id=736892957 instance=ExtResource("1_gl70c")]
+
+[node name="WorldBounds" type="Node2D" parent="." unique_id=346687291]
+
+[node name="BoundsRect" type="ColorRect" parent="WorldBounds" unique_id=2006901755]
+offset_right = 1920.0
+offset_bottom = 1088.0
+color = Color(0, 0.86, 0, 0.003921569)
+
+[node name="DebugCamera" type="Camera2D" parent="." unique_id=1993138725]
+position = Vector2(960, 544)
+limit_left = 0
+limit_top = 0
+limit_right = 1920
+limit_bottom = 1088
+
+[node name="Hero" parent="." unique_id=574482761 instance=ExtResource("2_5ci18")]
+position = Vector2(959, 545)

@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://dhgjue4m48obn"]
+
+[ext_resource type="Script" uid="uid://cuot5kw46430m" path="res://scripts/hero/hero.gd" id="1_rosrw"]
+[ext_resource type="PackedScene" uid="uid://c4tdbkb4umgf5" path="res://scenes/components/HealthComponent.tscn" id="2_2j3b6"]
+[ext_resource type="PackedScene" uid="uid://cmysdqyb85wx1" path="res://scenes/components/HitboxComponent.tscn" id="3_ewaot"]
+[ext_resource type="PackedScene" uid="uid://w0own1kndcee" path="res://scenes/components/MovementComponent.tscn" id="4_mas4d"]
+[ext_resource type="Texture2D" uid="uid://g0h5lxwq0n6l" path="res://assets/sprites/hero.png" id="5_p2ium"]
+[ext_resource type="Script" uid="uid://d0sh6tesipny0" path="res://scripts/state_machines/state_machine.gd" id="6_nwynp"]
+[ext_resource type="Script" uid="uid://cs344qsqag0bw" path="res://scripts/state_machines/hero/idle_state.gd" id="7_7bi7q"]
+[ext_resource type="Script" uid="uid://xydlc36evdly" path="res://scripts/state_machines/hero/moving_state.gd" id="8_m85iq"]
+[ext_resource type="Script" uid="uid://b5cw5ark0cht0" path="res://scripts/state_machines/hero/dashing_state.gd" id="9_aiugh"]
+[ext_resource type="Script" uid="uid://imis7if2sdw1" path="res://scripts/state_machines/hero/hurt_state.gd" id="10_2r6x1"]
+[ext_resource type="Script" uid="uid://ba6y00qffofts" path="res://scripts/state_machines/hero/dead_state.gd" id="11_dqhtd"]
+
+[node name="Hero" type="CharacterBody2D" unique_id=574482761]
+script = ExtResource("1_rosrw")
+
+[node name="HealthComponent" parent="." unique_id=314093158 instance=ExtResource("2_2j3b6")]
+
+[node name="HitboxComponent" parent="." unique_id=1255404041 instance=ExtResource("3_ewaot")]
+
+[node name="MovementComponent" parent="." unique_id=125346406 instance=ExtResource("4_mas4d")]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=934594395]
+
+[node name="VisualRoot" type="Node2D" parent="." unique_id=700314019]
+
+[node name="Sprite2D" type="Sprite2D" parent="VisualRoot" unique_id=582253401]
+texture = ExtResource("5_p2ium")
+hframes = 10
+vframes = 10
+
+[node name="WeaponHolder" type="Node2D" parent="VisualRoot" unique_id=1970031078]
+
+[node name="EffectAnchor" type="Node2D" parent="VisualRoot" unique_id=1646380252]
+
+[node name="StateMachine" type="Node" parent="." unique_id=1949096432]
+script = ExtResource("6_nwynp")
+initial_state_node = NodePath("IDLE")
+
+[node name="IDLE" type="Node" parent="StateMachine" unique_id=1604389088]
+script = ExtResource("7_7bi7q")
+
+[node name="MOVING" type="Node" parent="StateMachine" unique_id=2066834590]
+script = ExtResource("8_m85iq")
+
+[node name="DASHING" type="Node" parent="StateMachine" unique_id=1826697505]
+script = ExtResource("9_aiugh")
+
+[node name="HURT" type="Node" parent="StateMachine" unique_id=612046526]
+script = ExtResource("10_2r6x1")
+
+[node name="DEAD" type="Node" parent="StateMachine" unique_id=763368833]
+script = ExtResource("11_dqhtd")
