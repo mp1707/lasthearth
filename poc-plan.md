@@ -15,8 +15,8 @@
 
 ## Fortschritts-Übersicht
 
-- [ ] **Phase 0** — Projekt-Konfiguration
-- [ ] **Phase 1** — Autoloads & Grundgerüst
+- [x] **Phase 0** — Projekt-Konfiguration
+- [x] **Phase 1** — Autoloads & Grundgerüst
 - [ ] **Phase 2** — Resource-Klassen-Skelett
 - [ ] **Phase 3** — Komponenten-Bibliothek
 - [ ] **Phase 4** — Welt & Kamera
@@ -43,13 +43,13 @@
 **Ziel:** Pixel-Perfect-Setup, Input-Map, Window-Stretch. Alles im `Project Settings`-Dialog, kein Code.
 _Bezug: G§11 (Art Direction), A§2 (Ordner existieren bereits)._
 
-- [ ] Display/Window: `viewport_width=480`, `viewport_height=270`
-- [ ] Display/Window: `window_width_override=1920`, `window_height_override=1080`
-- [ ] Display/Window/Stretch: `mode=canvas_items`, `aspect=keep`, `scale_mode=integer`
-- [ ] Rendering/Textures/Canvas Textures: `default_texture_filter=Nearest`
-- [ ] Input Map anlegen: `move_up` (W / ↑), `move_down` (S / ↓), `move_left` (A / ←), `move_right` (D / →), `attack` (Left Mouse / Space), `dash` (Shift), `interact` (E), `debug_start_night` (N — nur für Phase 11–12)
-- [ ] Physics/2D: `layer_names` → 1=World, 2=Hero, 3=Enemy, 4=HeroHurtbox, 5=EnemyHurtbox, 6=Pickup, 7=TowerRange
-- [ ] Application/Config: `name="Last Hearth"` setzen (aktuell noch „zelda-survivor-td")
+- [x] Display/Window: `viewport_width=480`, `viewport_height=270`
+- [x] Display/Window: `window_width_override=1920`, `window_height_override=1080`
+- [x] Display/Window/Stretch: `mode=canvas_items`, `aspect=keep`, `scale_mode=integer`
+- [x] Rendering/Textures/Canvas Textures: `default_texture_filter=Nearest`
+- [x] Input Map anlegen: `move_up` (W / ↑), `move_down` (S / ↓), `move_left` (A / ←), `move_right` (D / →), `attack` (Left Mouse / Space), `dash` (Shift), `interact` (E), `debug_start_night` (N — nur für Phase 11–12)
+- [x] Physics/2D: `layer_names` → 1=World, 2=Hero, 3=Enemy, 4=HeroHurtbox, 5=EnemyHurtbox, 6=Pickup, 7=TowerRange
+- [x] Application/Config: `name="Last Hearth"` setzen (aktuell noch „zelda-survivor-td")
 
 **Spielbar-Check:** Play drücken → leeres Fenster in korrekter Auflösung, skaliert sauber, keine Input-Warnungen in Konsole.
 
@@ -60,16 +60,16 @@ _Bezug: G§11 (Art Direction), A§2 (Ordner existieren bereits)._
 **Ziel:** Die sechs Autoloads aus A§3 existieren als leere Hüllen. Bootstrap → `Main.tscn` → `GameWorld.tscn`.
 _Bezug: A§3, A§4._
 
-- [ ] `scripts/core/event_bus.gd` — `class_name EventBusSingleton extends Node`, alle Signals aus A§4 deklariert, **kein** State
-- [ ] `scripts/core/game_state.gd` — hält `current_night: int`, `phase: Phase` (Enum DAY/NIGHT), `is_game_over: bool`
-- [ ] `scripts/core/economy.gd` — `gold: int`, `add(amount, source)`, `can_afford(cost)`, `spend(amount, reason)`, lauscht auf `enemy_died`
-- [ ] `scripts/core/data_registry.gd` — scannt `res://data/**/*.tres` und indiziert per `id`. Erstmal leer, wird in Phase 2 befüllt
-- [ ] `scripts/core/scene_router.gd` — `goto(main|game|game_over)`
-- [ ] `scripts/core/audio_manager.gd` — Stub, Signatur steht (`play_sfx(id)`)
-- [ ] Alle sechs in `Project Settings → AutoLoad` eintragen (Reihenfolge: DataRegistry → EventBus → GameState → Economy → AudioManager → SceneRouter)
-- [ ] `scenes/main/Main.tscn` — Node mit `main.gd`, ruft `SceneRouter.goto("game")`
-- [ ] `scenes/game/GameWorld.tscn` — leere Node2D, Hauptszene
-- [ ] `Project Settings → Run → Main Scene = Main.tscn`
+- [x] `scripts/core/event_bus.gd` — `class_name EventBusSingleton extends Node`, alle Signals aus A§4 deklariert, **kein** State
+- [x] `scripts/core/game_state.gd` — hält `current_night: int`, `phase: Phase` (Enum DAY/NIGHT), `is_game_over: bool`
+- [x] `scripts/core/economy.gd` — `gold: int`, `add(amount, source)`, `can_afford(cost)`, `spend(amount, reason)`, lauscht auf `enemy_died`
+- [x] `scripts/core/data_registry.gd` — scannt `res://data/**/*.tres` und indiziert per `id`. Erstmal leer, wird in Phase 2 befüllt
+- [x] `scripts/core/scene_router.gd` — `goto(main|game|game_over)`
+- [x] `scripts/core/audio_manager.gd` — Stub, Signatur steht (`play_sfx(id)`)
+- [x] Alle sechs in `Project Settings → AutoLoad` eintragen (Reihenfolge: DataRegistry → EventBus → GameState → Economy → AudioManager → SceneRouter)
+- [x] `scenes/main/Main.tscn` — Node mit `main.gd`, ruft `SceneRouter.goto("game")`
+- [x] `scenes/game/GameWorld.tscn` — leere Node2D, Hauptszene
+- [x] `Project Settings → Run → Main Scene = Main.tscn`
 
 **Spielbar-Check:** Play → Konsole zeigt „EventBus ready, GameState ready, …". GameWorld ist leer, kein Crash.
 
