@@ -18,7 +18,7 @@
 - [x] **Phase 0** — Projekt-Konfiguration
 - [x] **Phase 1** — Autoloads & Grundgerüst
 - [x] **Phase 2** — Resource-Klassen-Skelett
-- [ ] **Phase 3** — Komponenten-Bibliothek
+- [x] **Phase 3** — Komponenten-Bibliothek
 - [ ] **Phase 4** — Welt & Kamera
 - [ ] **Phase 5** — Held-Bewegung (ohne Waffe)
 - [ ] **Phase 6** — Schwert & Hero-Combat
@@ -101,12 +101,12 @@ _Bezug: A§5, A§6._
 **Ziel:** Wiederverwendbare Components, die in Hero, Enemy, House stecken werden. Jede als eigene kleine Scene + Script.
 _Bezug: A§7, A§8, G§4._
 
-- [ ] `scenes/components/HealthComponent.tscn` + Script: `max_hp`, `hp`, `take_damage(amount, source)`, Signals `hp_changed`, `died`
-- [ ] `scenes/components/HitboxComponent.tscn` (Area2D) — empfängt Schaden, leitet an HealthComponent
-- [ ] `scenes/components/HurtboxComponent.tscn` (Area2D) — teilt Schaden aus, `damage`-Export
-- [ ] `scripts/state_machines/state_machine.gd` + `state.gd` (Base) — generisch, A§13
-- [ ] `scenes/components/MovementComponent.tscn` + Script — 8-Wege-Input, `speed`-Export, Dash-API (`try_dash()`), I-Frames via Signal an Hitbox
-- [ ] `scenes/components/PickupMagnetComponent.tscn` (Area2D) — zieht `pickup`-Gruppe-Nodes an
+- [x] `scenes/components/HealthComponent.tscn` + Script: `max_hp`, `hp`, `take_damage(amount, source)`, Signals `hp_changed`, `died`
+- [x] `scenes/components/HitboxComponent.tscn` (Area2D) — empfängt Schaden, leitet an HealthComponent
+- [x] `scenes/components/HurtboxComponent.tscn` (Area2D) — teilt Schaden aus, `damage`-Export
+- [x] `scripts/state_machines/state_machine.gd` + `state.gd` (Base) — generisch, A§13
+- [x] `scenes/components/MovementComponent.tscn` + Script — 8-Wege-Input, `speed`-Export, Dash-API (`try_dash()`), I-Frames via Signal an Hitbox
+- [x] `scenes/components/PickupMagnetComponent.tscn` (Area2D) — zieht `pickup`-Gruppe-Nodes an
 
 **Spielbar-Check:** Test-Scene: zwei Nodes mit Hitbox+Hurtbox, bei Überlappung loggt Hitbox den Schaden.
 
