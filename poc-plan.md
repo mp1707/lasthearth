@@ -1,0 +1,364 @@
+# Last Hearth — POC-Plan (Vertical Slice)
+
+**Status:** Arbeitsdokument. Haken setzen, wenn ein Schritt verifiziert läuft.
+**Ziel:** Spielbarer Vertical-Slice-POC gemäß `architecture.md` §17 — 2 Nächte, 2 Türme, 2 Gegner-Varianten, Shop mit Reroll, Day/Night-Loop.
+**Bezug:** Jede Phase referenziert den passenden Abschnitt in `architecture.md` (A§x) und `gamedesign.md` (G§x).
+
+---
+
+## Spielweiten-Fundament
+
+- **Basis-Auflösung:** 480×270 (skaliert 4× auf 1080p, 8× auf 4K)
+- **Tile-Größe:** 32×32 px
+- **Hero-Sprite-Richtwert:** 24×32 px (Kopf oben, Füße am Tile-Grund)
+- **Renderer:** Forward+ (bereits gesetzt)
+
+## Fortschritts-Übersicht
+
+- [ ] **Phase 0** — Projekt-Konfiguration
+- [ ] **Phase 1** — Autoloads & Grundgerüst
+- [ ] **Phase 2** — Resource-Klassen-Skelett
+- [ ] **Phase 3** — Komponenten-Bibliothek
+- [ ] **Phase 4** — Welt & Kamera
+- [ ] **Phase 5** — Held-Bewegung (ohne Waffe)
+- [ ] **Phase 6** — Schwert & Hero-Combat
+- [ ] **Phase 7** — Erster Gegner (Goblin)
+- [ ] **Phase 8** — Haus
+- [ ] **Phase 9** — Bau-Slots & SlotManager
+- [ ] **Phase 10** — Erster Turm (Bogenturm)
+- [ ] **Phase 11** — WaveDirector & Nacht 1
+- [ ] **Phase 12** — Day/Night-State-Machine
+- [ ] **Phase 13** — HUD, Gold-Drops & Pickup
+- [ ] **Phase 14** — Shop (minimal: Turm + Reroll)
+- [ ] **Phase 15** — Zweiter Turm (Frost-Totem) + Upgrade-Pfad
+- [ ] **Phase 16** — Zweite Gegner-Variante (Elite-Goblin)
+- [ ] **Phase 17** — Nacht 2 + Modifier-Hook
+- [ ] **Phase 18** — Game-Over / Victory
+- [ ] **Phase 19** — Polish-Pass
+
+---
+
+## Phase 0 — Projekt-Konfiguration
+
+**Ziel:** Pixel-Perfect-Setup, Input-Map, Window-Stretch. Alles im `Project Settings`-Dialog, kein Code.
+_Bezug: G§11 (Art Direction), A§2 (Ordner existieren bereits)._
+
+- [ ] Display/Window: `viewport_width=480`, `viewport_height=270`
+- [ ] Display/Window: `window_width_override=1920`, `window_height_override=1080`
+- [ ] Display/Window/Stretch: `mode=canvas_items`, `aspect=keep`, `scale_mode=integer`
+- [ ] Rendering/Textures/Canvas Textures: `default_texture_filter=Nearest`
+- [ ] Input Map anlegen: `move_up` (W / ↑), `move_down` (S / ↓), `move_left` (A / ←), `move_right` (D / →), `attack` (Left Mouse / Space), `dash` (Shift), `interact` (E), `debug_start_night` (N — nur für Phase 11–12)
+- [ ] Physics/2D: `layer_names` → 1=World, 2=Hero, 3=Enemy, 4=HeroHurtbox, 5=EnemyHurtbox, 6=Pickup, 7=TowerRange
+- [ ] Application/Config: `name="Last Hearth"` setzen (aktuell noch „zelda-survivor-td")
+
+**Spielbar-Check:** Play drücken → leeres Fenster in korrekter Auflösung, skaliert sauber, keine Input-Warnungen in Konsole.
+
+---
+
+## Phase 1 — Autoloads & Grundgerüst
+
+**Ziel:** Die sechs Autoloads aus A§3 existieren als leere Hüllen. Bootstrap → `Main.tscn` → `GameWorld.tscn`.
+_Bezug: A§3, A§4._
+
+- [ ] `scripts/core/event_bus.gd` — `class_name EventBusSingleton extends Node`, alle Signals aus A§4 deklariert, **kein** State
+- [ ] `scripts/core/game_state.gd` — hält `current_night: int`, `phase: Phase` (Enum DAY/NIGHT), `is_game_over: bool`
+- [ ] `scripts/core/economy.gd` — `gold: int`, `add(amount, source)`, `can_afford(cost)`, `spend(amount, reason)`, lauscht auf `enemy_died`
+- [ ] `scripts/core/data_registry.gd` — scannt `res://data/**/*.tres` und indiziert per `id`. Erstmal leer, wird in Phase 2 befüllt
+- [ ] `scripts/core/scene_router.gd` — `goto(main|game|game_over)`
+- [ ] `scripts/core/audio_manager.gd` — Stub, Signatur steht (`play_sfx(id)`)
+- [ ] Alle sechs in `Project Settings → AutoLoad` eintragen (Reihenfolge: DataRegistry → EventBus → GameState → Economy → AudioManager → SceneRouter)
+- [ ] `scenes/main/Main.tscn` — Node mit `main.gd`, ruft `SceneRouter.goto("game")`
+- [ ] `scenes/game/GameWorld.tscn` — leere Node2D, Hauptszene
+- [ ] `Project Settings → Run → Main Scene = Main.tscn`
+
+**Spielbar-Check:** Play → Konsole zeigt „EventBus ready, GameState ready, …". GameWorld ist leer, kein Crash.
+
+---
+
+## Phase 2 — Resource-Klassen-Skelett
+
+**Ziel:** Alle Custom-Resource-Klassen existieren mit ihren `@export`s, leer. Noch keine `.tres`-Instanzen.
+_Bezug: A§5, A§6._
+
+- [ ] `scripts/resources/weapon_data.gd` (`class_name WeaponData extends Resource`) — Felder aus A§5.1
+- [ ] `scripts/resources/weapon_upgrade_level.gd`
+- [ ] `scripts/resources/tower_data.gd` + `tower_level_data.gd` — Felder aus A§5.2
+- [ ] `scripts/resources/enemy_data.gd` — Felder aus A§5.3
+- [ ] `scripts/resources/faction_data.gd`
+- [ ] `scripts/resources/night_plan.gd` + `scheduled_wave.gd` + `wave_pattern.gd` — A§5.4
+- [ ] `scripts/resources/night_modifier_data.gd`
+- [ ] `scripts/resources/shop_pool.gd`
+- [ ] `scripts/resources/targeting_strategy.gd` (Base) + erste Strategien `target_closest.gd`, `target_first_in_range.gd` — A§6
+- [ ] `scripts/resources/movement_strategy.gd` (Base) + `straight_line.gd`
+- [ ] `scripts/resources/projectile_behavior.gd` (Base) + `linear.gd`
+
+**Spielbar-Check:** Im Editor → Rechtsklick in `data/` → „New Resource" zeigt alle eigenen Resource-Typen an.
+
+---
+
+## Phase 3 — Komponenten-Bibliothek
+
+**Ziel:** Wiederverwendbare Components, die in Hero, Enemy, House stecken werden. Jede als eigene kleine Scene + Script.
+_Bezug: A§7, A§8, G§4._
+
+- [ ] `scenes/components/HealthComponent.tscn` + Script: `max_hp`, `hp`, `take_damage(amount, source)`, Signals `hp_changed`, `died`
+- [ ] `scenes/components/HitboxComponent.tscn` (Area2D) — empfängt Schaden, leitet an HealthComponent
+- [ ] `scenes/components/HurtboxComponent.tscn` (Area2D) — teilt Schaden aus, `damage`-Export
+- [ ] `scripts/state_machines/state_machine.gd` + `state.gd` (Base) — generisch, A§13
+- [ ] `scenes/components/MovementComponent.tscn` + Script — 8-Wege-Input, `speed`-Export, Dash-API (`try_dash()`), I-Frames via Signal an Hitbox
+- [ ] `scenes/components/PickupMagnetComponent.tscn` (Area2D) — zieht `pickup`-Gruppe-Nodes an
+
+**Spielbar-Check:** Test-Scene: zwei Nodes mit Hitbox+Hurtbox, bei Überlappung loggt Hitbox den Schaden.
+
+---
+
+## Phase 4 — Welt & Kamera
+
+**Ziel:** Spielfeld-Grundriss, damit der Held sich in etwas Sichtbarem bewegt.
+_Bezug: A§2 (scenes/world), G§5 (Haus als Zentrum)._
+
+- [ ] `scenes/world/Map.tscn` — TileMapLayer mit 30×17 Tiles Gras-Placeholder (einfaches Pattern, Platzhalter-Sprite reicht)
+- [ ] Weltgröße in GameWorld: ca. 60×34 Tiles (1920×1088 px), Kamera-Limits setzen
+- [ ] Map in `GameWorld.tscn` einhängen
+
+**Spielbar-Check:** Play → grüne Fläche sichtbar, richtige Skalierung.
+
+---
+
+## Phase 5 — Held-Bewegung (ohne Waffe)
+
+**Ziel:** Held auf der Map, bewegt sich, dashet, Kamera folgt.
+_Bezug: A§7, G§4._
+
+- [ ] `scenes/hero/Hero.tscn` — `CharacterBody2D` mit Sprite-Placeholder (32×32 Quadrat reicht)
+- [ ] Child-Nodes: HealthComponent, HitboxComponent, MovementComponent, WeaponHolder (leer), `Camera2D` (current, pixel-snap)
+- [ ] `scripts/state_machines/hero/` → States: `IDLE`, `MOVING`, `DASHING`, `HURT`, `DEAD`
+- [ ] StateMachine an Hero hängen, Startstate IDLE
+- [ ] Hero-Instanz in GameWorld platzieren
+
+**Spielbar-Check:** Play → Held bewegt sich mit WASD, dashet mit Shift (sichtbar durch kurzen Speed-Spike), Kamera folgt.
+
+---
+
+## Phase 6 — Schwert & Hero-Combat
+
+**Ziel:** Schwert als eigene Waffen-Scene, vom WeaponHolder instanziiert. Attack-Pattern „MeleeSwing".
+_Bezug: A§5.1, A§7, G§4._
+
+- [ ] `data/weapons/sword_basic.tres` (WeaponData) — Base-Damage, Rate, Range, Knockback
+- [ ] `scenes/hero/Sword.tscn` — Node2D mit Sprite + HurtboxComponent (aktiv nur während Swing-Frames)
+- [ ] `scripts/components/weapon_holder.gd` — `equip(weapon_data)`, instanziiert `weapon_scene`, free't die alte
+- [ ] Hero-StateMachine: neuer State `ATTACKING`, triggert Swing-Animation
+- [ ] Starter-Equip: Hero `_ready()` → `DataRegistry.get_weapon("sword_basic")` → `weapon_holder.equip(data)`
+
+**Spielbar-Check:** Play → `attack` löst sichtbaren Swing aus. Noch kein Gegner zum Treffen — zum Testen: temporäre Dummy-Node mit HealthComponent + Hitbox in die Map, Schaden erscheint in Konsole.
+
+---
+
+## Phase 7 — Erster Gegner (Goblin)
+
+**Ziel:** Eine `BaseEnemy.tscn`, parametrisiert via `EnemyData`. Läuft auf den Helden zu, greift an, stirbt.
+_Bezug: A§8, G§9._
+
+- [ ] `data/factions/goblins.tres` (FactionData)
+- [ ] `data/enemies/goblin_basic.tres` (EnemyData) — HP 30, Speed 50, Contact-Damage 10, Gold-Drop (1,3), Targeting=closest-hero, Movement=straight-line
+- [ ] `scenes/enemies/BaseEnemy.tscn` — `CharacterBody2D` + Sprite + HealthComponent + HitboxComponent + HurtboxComponent + EnemyMovementComponent + LootComponent
+- [ ] `scripts/state_machines/enemy/` → States `SEEKING`, `ATTACKING`, `DYING`
+- [ ] `enemy.gd`: `configure(data: EnemyData)` überträgt Werte auf Components beim Spawn
+- [ ] Temporär: Debug-Key spawned einen Goblin an Maus-Position (wird in Phase 11 ersetzt)
+
+**Spielbar-Check:** Play → Goblin läuft auf Held zu. Schwert tötet ihn. Held wird bei Kontakt verletzt. Gold-Drop noch ohne Pickup (nur Konsole).
+
+---
+
+## Phase 8 — Haus
+
+**Ziel:** Zentrales Gebäude mit HP, Gegner priorisieren es, wenn näher.
+_Bezug: A§9, G§5._
+
+- [ ] `scenes/house/House.tscn` — `StaticBody2D` + Sprite (drei Damage-Stufen optional, erstmal eine) + HealthComponent + HurtboxComponent
+- [ ] Targeting für Enemies erweitern: „näher von Held und Haus" (neue Strategy `target_closest_priority`)
+- [ ] House-Script: `died` → `EventBus.house_destroyed`
+- [ ] Haus zentral in GameWorld platzieren
+
+**Spielbar-Check:** Goblin läuft aufs Haus zu, wenn Held weiter weg ist. Haus verliert HP, zerstört sich, Konsole: „house_destroyed".
+
+---
+
+## Phase 9 — Bau-Slots & SlotManager
+
+**Ziel:** 6 feste Slots um das Haus, je nach State highlightet, klickbar im Tag-Modus.
+_Bezug: A§9, G§6._
+
+- [ ] `scenes/world/BuildSlot.tscn` — Area2D + Sprite (leer/belegt) + Highlight-Sprite + Script `build_slot.gd`
+- [ ] `build_slot.gd`: `state: EMPTY|OCCUPIED`, `current_tower`, `place(tower_data, level=1)`, `remove()`, `upgrade()`
+- [ ] 6 Slot-Instanzen um das Haus herum platzieren (Hexagonal-Pattern, Abstand ~3 Tiles)
+- [ ] `scripts/systems/slot_manager.gd` (Node in GameWorld) — hält Array aller Slots, Signal `slot_clicked`
+- [ ] Highlight sichtbar nur während `phase == DAY`
+
+**Spielbar-Check:** Am Tag sind Slot-Outlines sichtbar. Klick auf leeren Slot loggt „slot X selected". Phase-Switch noch nicht da — temporär `phase=DAY` hartkodieren.
+
+---
+
+## Phase 10 — Erster Turm (Bogenturm)
+
+**Ziel:** Turm auf Slot platzieren (per Debug-Button), schießt automatisch auf nächsten Gegner.
+_Bezug: A§10._
+
+- [ ] `data/towers/arrow_tower.tres` (TowerData) — Cost 50, 2 Levels
+- [ ] `scenes/towers/BaseTower.tscn` — Node2D + Sprite + RangeArea (Area2D+CollisionShape) + TargetingComponent + WeaponComponent + UpgradeComponent
+- [ ] `scenes/projectiles/BaseProjectile.tscn` — Area2D + Sprite + `projectile_behavior.gd` (Linear), kollidiert mit Enemy-Hurtbox
+- [ ] TargetingComponent nutzt `TargetClosest`-Strategy, Kandidaten = Enemies in RangeArea
+- [ ] WeaponComponent: Cooldown-Timer, bei Fire → `BaseProjectile` instanziieren
+- [ ] Object-Pool für Projektile (A§8 Hinweis: ab POC) — einfaches Pool-Script in `scripts/systems/pool.gd`
+- [ ] Debug-Button: platziert Bogenturm auf ausgewähltem Slot
+
+**Spielbar-Check:** Turm auf Slot → schießt auf nahe Goblins, trifft, tötet. Turm-Range-Kreis sichtbar (Debug-Draw ok).
+
+---
+
+## Phase 11 — WaveDirector & Nacht 1
+
+**Ziel:** Strukturierter Gegner-Spawn via NightPlan, nicht mehr Debug-Spawn.
+_Bezug: A§12, G§3, G§9._
+
+- [ ] `data/waves/wave_north_goblins_10.tres` (WavePattern) — 10 Goblins aus Nord-Spawnzone, 0.5s Intervall
+- [ ] `data/waves/night_1.tres` (NightPlan) — Fraktion=goblins, 3 ScheduledWaves (N, O, W), kein Boss, kein Modifier
+- [ ] 4 Spawn-Zone-Marker in GameWorld (N/O/S/W)
+- [ ] `scripts/systems/wave_director.gd` (Node in GameWorld) — lauscht auf `night_started`, arbeitet `waves` ab, emittiert `night_ended` wenn alle Gegner weg
+- [ ] Object-Pool auch für Enemies (BaseEnemy-Pool, `acquire(data, pos)`, `release()`)
+- [ ] Debug-Key `N` → `EventBus.night_started.emit(1, night_1)`
+
+**Spielbar-Check:** Taste N → Goblins spawnen gestaffelt aus drei Richtungen. Wenn alle tot, Konsole: „night_ended victory".
+
+---
+
+## Phase 12 — Day/Night-State-Machine
+
+**Ziel:** Sauberer Flow DAY ⇄ NIGHT via Controller, nicht mehr Debug-Keys.
+_Bezug: A§13._
+
+- [ ] `scripts/systems/day_night_controller.gd` (Node in GameWorld), nutzt generische StateMachine aus Phase 3
+- [ ] States: `DayState`, `NightState`, `GameOverState`
+- [ ] `DayState.enter`: Slot-Highlights an, ShopScreen öffnen (Stub reicht erstmal), „Start Night"-Button aktiv
+- [ ] `NightState.enter`: Slot-Highlights aus, WaveDirector startet mit aktuellem NightPlan
+- [ ] Transitions: Button → night_started ; WaveDirector.night_ended → day_started (mit GameState.current_night++) ; hero_died / house_destroyed → GameOverState
+
+**Spielbar-Check:** Spielstart → DAY, Button „Start Night" sichtbar. Klick → Nacht läuft. Alle Gegner tot → zurück in DAY, Night-Counter auf 2.
+
+---
+
+## Phase 13 — HUD, Gold-Drops & Pickup
+
+**Ziel:** Spieler sieht Hero-HP, House-HP, Gold, Nacht-Counter. Gold-Drops sind echt einsammelbar.
+_Bezug: A§15, G§8._
+
+- [ ] `scenes/pickups/GoldPickup.tscn` — Area2D + Sprite, Gruppe „pickup", `value: int`-Export
+- [ ] LootComponent spawnt GoldPickups aus `EnemyData.gold_drop`
+- [ ] PickupMagnetComponent des Helden zieht Pickups bei Nähe an, bei Kontakt → `Economy.add(value, self)`
+- [ ] `scenes/ui/HUD.tscn` — CanvasLayer mit Hero-HP-Bar, House-HP-Bar, Gold-Label, Night-Label
+- [ ] HUD hört auf EventBus-Signals und auf HealthComponent-Signals der zwei Entitäten
+
+**Spielbar-Check:** Gegner töten → Gold-Münzen fallen → Held sammelt ein → HUD-Zahl steigt. HP-Bars reagieren korrekt auf Schaden.
+
+---
+
+## Phase 14 — Shop (minimal)
+
+**Ziel:** Am Tag Shop offen: 1 Turm-Angebot, Reroll. Kauf → Build-Ghost → Slot-Platzierung.
+_Bezug: A§14, G§8._
+
+- [ ] `data/shop_pools/default_pool.tres` (ShopPool) — enthält `arrow_tower` mit Gewicht 1
+- [ ] `scripts/systems/shop_service.gd` (Node in GameWorld) — `roll()`, `purchase(offer_index)`, `reroll(cost)`
+- [ ] `scenes/ui/ShopScreen.tscn` — 2 Offer-Buttons + Reroll-Button, zeigt Gold
+- [ ] Purchase → `tower_placement_started` (Event) → GameWorld aktiviert Build-Ghost am Maus/Slot-Hover → Klick auf leeren Slot → `SlotManager.place()` → Economy zieht ab
+- [ ] Reroll kostet 5 Gold, neues `ShopService.roll()`
+
+**Spielbar-Check:** Tag startet mit z. B. 50 Gold → Shop-Angebot zeigt Bogenturm → Kauf → Ghost folgt Maus → Klick auf Slot platziert Turm → Gold -50. Nacht startet mit Turm, der aktiv feuert.
+
+---
+
+## Phase 15 — Zweiter Turm (Frost-Totem) + Upgrade-Pfad
+
+**Ziel:** Zweiter Turm-Typ beweist, dass die Architektur ohne Code-Änderungen skaliert. Upgrade-Logik zentralisiert.
+_Bezug: A§10, A§11, G§7._
+
+- [ ] `data/towers/frost_totem.tres` — CC-Turm, kein Damage, RangeArea slowt Enemies (neue Component `AuraComponent` oder `SlowField`)
+- [ ] `AuraComponent`: Enemy-Movement-Modifier on-enter / on-exit
+- [ ] Arrow-Tower Level 2 in `arrow_tower.tres` definieren (mehr Damage, mehr Range)
+- [ ] `scripts/systems/upgrade_service.gd` (Node in GameWorld) — `upgrade_tower(slot)` ist _der einzige_ Weg Upgrades anzuwenden
+- [ ] Shop-Pool erweitert: Bogenturm, Frost-Totem, „Upgrade Bogenturm"-Option (nur wenn mindestens einer gebaut)
+
+**Spielbar-Check:** Frost-Totem gebaut → Gegner in Radius sichtbar langsamer (Speed-Multiplier). Bogenturm-Upgrade via Shop → Turm-Sprite/Stats ändern sich.
+
+---
+
+## Phase 16 — Zweite Gegner-Variante (Elite-Goblin)
+
+**Ziel:** Zweite Variante beweist Data-driven-Ansatz.
+_Bezug: A§5.3, G§9._
+
+- [ ] `data/enemies/goblin_elite.tres` — HP 120, Damage 25, Gold-Drop (5,10), größerer Sprite-Scale
+- [ ] Neue WavePattern `wave_elites_2.tres` — 2 Elite-Goblins
+- [ ] Keine Code-Änderung in `BaseEnemy` nötig — wenn doch, war die Architektur in Phase 7 unsauber, dann dort korrigieren
+
+**Spielbar-Check:** Debug-Spawn eines Elite-Goblins → sichtbar größer, deutlich mehr HP, mehr Gold.
+
+---
+
+## Phase 17 — Nacht 2 + Modifier-Hook
+
+**Ziel:** Zweite Nacht nutzt Elite + ersten Modifier. Beweist Wiederholbarkeit.
+_Bezug: A§12, G§9._
+
+- [ ] `data/modifiers/blood_moon.tres` (NightModifierData) — +50% HP, ×2 Gold-Drop
+- [ ] `night_modifier_data.gd` bekommt `apply_to_enemy(data: EnemyData) -> EnemyData` (oder applied-per-spawn-hook)
+- [ ] `data/waves/night_2.tres` — 4 ScheduledWaves (mehr Goblins + 2 Elite-Waves), Modifier=blood_moon
+- [ ] WaveDirector wendet Modifier beim Spawn an
+- [ ] `SeasonPlan` rudimentär: nach night_ended von Nacht 1 → Nacht 2 laden; nach Nacht 2 → Victory
+
+**Spielbar-Check:** Zwei Nächte spielbar in Folge, Nacht 2 fühlbar härter, mehr Gold-Drop.
+
+---
+
+## Phase 18 — Game-Over / Victory
+
+**Ziel:** Klarer End-Zustand sichtbar.
+_Bezug: A§13, G§3._
+
+- [ ] `scenes/ui/GameOverScreen.tscn` — Grund anzeigen („Held gefallen" / „Haus zerstört"), Button „Neustart"
+- [ ] `scenes/ui/VictoryScreen.tscn` — Button „Neu"
+- [ ] `SceneRouter.goto("game")` startet Run frisch (Economy reset, GameState reset)
+
+**Spielbar-Check:** Held auf 0 HP → Game Over, Neustart funktioniert. Zwei Nächte überlebt → Victory Screen.
+
+---
+
+## Phase 19 — Polish-Pass
+
+**Ziel:** Das was den POC *fühlen* lässt wie ein Spiel — nicht nur funktionieren.
+_Bezug: G§2, G§11._
+
+- [ ] Damage Numbers bei Treffern (kleiner flying text, 0.4s)
+- [ ] Kurze Hit-Freeze (0.05s) bei Held-Treffer auf Gegner
+- [ ] Knockback korrekt hookupen (nutzt bereits `WeaponData.knockback`)
+- [ ] Screenshake bei Haus-Treffer
+- [ ] SFX-Hooks (Sword-Swing, Enemy-Death, Gold-Pickup) via AudioManager, Placeholder-Sounds reichen
+- [ ] Opening-Fade-In mit GDD-Zitat (G§11) beim ersten Run-Start
+
+**Spielbar-Check:** POC fühlt sich wie ein spielbares Mini-Spiel an, nicht wie eine Tech-Demo.
+
+---
+
+## Danach (außerhalb POC-Scope)
+
+Aus `architecture.md` §17 als „Out-of-Scope, aber Architektur muss passen":
+
+- Bogen / Magie / Schild — Inhalte, kein Code
+- Weitere Fraktionen (Untote, Flyer) — Inhalte + ggf. neue Movement-Strategy (Flyer)
+- Held-Level-Ups mit Pool — UpgradeService erweitern
+- Sekundär-Items — Hero-Slot-System aktivieren
+- Save/Load — GameState + SlotManager + Hero serialisierbar machen
+- Meta-Unlocks zwischen Saisons
+
+Diese kommen **nach** spielbarem Vertical Slice, nicht parallel.

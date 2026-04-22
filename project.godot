@@ -14,6 +14,15 @@ config/name="zelda-survivor-td"
 config/features=PackedStringArray("4.6", "Forward Plus")
 config/icon="res://icon.svg"
 
+[file_customization]
+
+folder_colors={
+"res://assets/": "red",
+"res://data/": "yellow",
+"res://scenes/": "blue",
+"res://scripts/": "green"
+}
+
 [physics]
 
 3d/physics_engine="Jolt Physics"
