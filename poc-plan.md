@@ -19,7 +19,7 @@
 - [x] **Phase 1** — Autoloads & Grundgerüst
 - [x] **Phase 2** — Resource-Klassen-Skelett
 - [x] **Phase 3** — Komponenten-Bibliothek
-- [ ] **Phase 4** — Welt & Kamera
+- [x] **Phase 4** — Welt & Kamera
 - [ ] **Phase 5** — Held-Bewegung (ohne Waffe)
 - [ ] **Phase 6** — Schwert & Hero-Combat
 - [ ] **Phase 7** — Erster Gegner (Goblin)
@@ -117,9 +117,9 @@ _Bezug: A§7, A§8, G§4._
 **Ziel:** Spielfeld-Grundriss, damit der Held sich in etwas Sichtbarem bewegt.
 _Bezug: A§2 (scenes/world), G§5 (Haus als Zentrum)._
 
-- [ ] `scenes/world/Map.tscn` — TileMapLayer mit 30×17 Tiles Gras-Placeholder (einfaches Pattern, Platzhalter-Sprite reicht)
-- [ ] Weltgröße in GameWorld: ca. 60×34 Tiles (1920×1088 px), Kamera-Limits setzen
-- [ ] Map in `GameWorld.tscn` einhängen
+- [x] `scenes/world/Map.tscn` — TileMapLayer mit 60×34 Tiles Gras-Placeholder (einfaches Pattern, Platzhalter-Sprite reicht)
+- [x] Weltgröße in GameWorld: ca. 60×34 Tiles (1920×1088 px), Kamera-Limits setzen
+- [x] Map in `GameWorld.tscn` einhängen
 
 **Spielbar-Check:** Play → grüne Fläche sichtbar, richtige Skalierung.
 
