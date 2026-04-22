@@ -17,7 +17,7 @@
 
 - [x] **Phase 0** — Projekt-Konfiguration
 - [x] **Phase 1** — Autoloads & Grundgerüst
-- [ ] **Phase 2** — Resource-Klassen-Skelett
+- [x] **Phase 2** — Resource-Klassen-Skelett
 - [ ] **Phase 3** — Komponenten-Bibliothek
 - [ ] **Phase 4** — Welt & Kamera
 - [ ] **Phase 5** — Held-Bewegung (ohne Waffe)
@@ -80,17 +80,17 @@ _Bezug: A§3, A§4._
 **Ziel:** Alle Custom-Resource-Klassen existieren mit ihren `@export`s, leer. Noch keine `.tres`-Instanzen.
 _Bezug: A§5, A§6._
 
-- [ ] `scripts/resources/weapon_data.gd` (`class_name WeaponData extends Resource`) — Felder aus A§5.1
-- [ ] `scripts/resources/weapon_upgrade_level.gd`
-- [ ] `scripts/resources/tower_data.gd` + `tower_level_data.gd` — Felder aus A§5.2
-- [ ] `scripts/resources/enemy_data.gd` — Felder aus A§5.3
-- [ ] `scripts/resources/faction_data.gd`
-- [ ] `scripts/resources/night_plan.gd` + `scheduled_wave.gd` + `wave_pattern.gd` — A§5.4
-- [ ] `scripts/resources/night_modifier_data.gd`
-- [ ] `scripts/resources/shop_pool.gd`
-- [ ] `scripts/resources/targeting_strategy.gd` (Base) + erste Strategien `target_closest.gd`, `target_first_in_range.gd` — A§6
-- [ ] `scripts/resources/movement_strategy.gd` (Base) + `straight_line.gd`
-- [ ] `scripts/resources/projectile_behavior.gd` (Base) + `linear.gd`
+- [x] `scripts/resources/weapon_data.gd` (`class_name WeaponData extends Resource`) — Felder aus A§5.1
+- [x] `scripts/resources/weapon_upgrade_level.gd`
+- [x] `scripts/resources/tower_data.gd` + `tower_level_data.gd` — Felder aus A§5.2
+- [x] `scripts/resources/enemy_data.gd` — Felder aus A§5.3
+- [x] `scripts/resources/faction_data.gd`
+- [x] `scripts/resources/night_plan.gd` + `scheduled_wave.gd` + `wave_pattern.gd` — A§5.4
+- [x] `scripts/resources/night_modifier_data.gd`
+- [x] `scripts/resources/shop_pool.gd`
+- [x] `scripts/resources/targeting_strategy.gd` (Base) + erste Strategien `target_closest.gd`, `target_first_in_range.gd` — A§6
+- [x] `scripts/resources/movement_strategy.gd` (Base) + `straight_line.gd`
+- [x] `scripts/resources/projectile_behavior.gd` (Base) + `linear.gd`
 
 **Spielbar-Check:** Im Editor → Rechtsklick in `data/` → „New Resource" zeigt alle eigenen Resource-Typen an.
 
