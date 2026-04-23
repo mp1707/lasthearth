@@ -1,5 +1,11 @@
 extends HeroState
 
+func enter(_data: Dictionary = {}) -> void:
+	var hero: Hero = _hero()
+	if hero == null:
+		return
+	hero.play_idle_animation()
+
 func update(_delta: float) -> void:
 	var hero: Hero = _hero()
 	if hero == null:

@@ -20,3 +20,6 @@ func update(delta: float) -> void:
 		request_transition(&"MOVING")
 	else:
 		request_transition(&"IDLE")
+
+func handle_input(_event: InputEvent) -> void:
+	pass

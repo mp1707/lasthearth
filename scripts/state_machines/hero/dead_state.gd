@@ -5,3 +5,6 @@ func enter(_data: Dictionary = {}) -> void:
 	if hero == null:
 		return
 	hero.set_controls_enabled(false)
+
+func handle_input(_event: InputEvent) -> void:
+	pass

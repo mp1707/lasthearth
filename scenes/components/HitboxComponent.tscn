@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cmysdqyb85wx1"]
 
-[ext_resource type="Script" uid="uid://xbo054x7f0m0" path="res://scripts/components/hitbox_component.gd" id="1_w7o76"]
+[ext_resource type="Script" path="res://scripts/components/hitbox_component.gd" id="1_w7o76"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_l0wtu"]
 radius = 12.0

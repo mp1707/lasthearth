@@ -1,0 +1,95 @@
+[gd_scene format=3 uid="uid://d0rf5beefpl15"]
+
+[ext_resource type="Script" path="res://scripts/weapons/sword_weapon.gd" id="1_t3ahg"]
+[ext_resource type="Texture2D" uid="uid://beh12xmpqo1yn" path="res://assets/sprites/weaponSheet.png" id="2_e2sal"]
+[ext_resource type="PackedScene" uid="uid://cjy2rckh8ahct" path="res://scenes/components/HurtboxComponent.tscn" id="3_e2sal"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e2sal"]
+atlas = ExtResource("2_e2sal")
+region = Rect2(96, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c27f0"]
+atlas = ExtResource("2_e2sal")
+region = Rect2(144, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vid0c"]
+atlas = ExtResource("2_e2sal")
+region = Rect2(192, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v068a"]
+atlas = ExtResource("2_e2sal")
+region = Rect2(96, 96, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wbxtj"]
+atlas = ExtResource("2_e2sal")
+region = Rect2(144, 96, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_peqo4"]
+atlas = ExtResource("2_e2sal")
+region = Rect2(192, 96, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iwvkj"]
+atlas = ExtResource("2_e2sal")
+region = Rect2(96, 48, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7v6w2"]
+atlas = ExtResource("2_e2sal")
+region = Rect2(144, 48, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c8qg1"]
+atlas = ExtResource("2_e2sal")
+region = Rect2(192, 48, 48, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_c27f0"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e2sal")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c27f0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vid0c")
+}],
+"loop": false,
+"name": &"swing_down",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v068a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wbxtj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_peqo4")
+}],
+"loop": false,
+"name": &"swing_right",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iwvkj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7v6w2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c8qg1")
+}],
+"loop": false,
+"name": &"swing_up",
+"speed": 12.0
+}]
+
+[node name="Sword" type="Node2D" unique_id=657330185]
+script = ExtResource("1_t3ahg")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=558443648]
+sprite_frames = SubResource("SpriteFrames_c27f0")
+animation = &"swing_up"
+
+[node name="HurtboxComponent" parent="." unique_id=1016912757 instance=ExtResource("3_e2sal")]

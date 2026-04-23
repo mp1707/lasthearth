@@ -23,7 +23,11 @@ func _on_area_entered(area: Area2D) -> void:
 		return
 
 	var source: Node = hurtbox.get_parent()
-	if source == get_parent():
+	var owner_node: Node = get_parent()
+	if source == owner_node:
+		return
+	# Ignore damage from own child hierarchy (z. B. Hero -> WeaponHolder -> Sword -> Hurtbox).
+	if owner_node != null and owner_node.is_ancestor_of(source):
 		return
 
 	var amount: float = hurtbox.get_damage()

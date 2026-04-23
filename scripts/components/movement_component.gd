@@ -30,7 +30,7 @@ func _physics_process(delta: float) -> void:
 
 	_dash_time_left = maxf(0.0, _dash_time_left - delta)
 	_cooldown_time_left = maxf(0.0, _cooldown_time_left - delta)
-	var is_dashing: bool = _dash_time_left > 0.0
+	var dashing_now: bool = _dash_time_left > 0.0
 
 	var input_vector: Vector2 = _read_input_vector() if input_enabled else Vector2.ZERO
 	move_input_changed.emit(input_vector)
@@ -39,19 +39,19 @@ func _physics_process(delta: float) -> void:
 		_last_non_zero_direction = input_vector
 
 	var current_speed: float = speed
-	if is_dashing:
+	if dashing_now:
 		current_speed *= dash_speed_multiplier
 	elif _was_dashing:
 		dash_ended.emit()
 		i_frames_ended.emit()
 
 	var move_dir: Vector2 = input_vector
-	if move_dir == Vector2.ZERO and is_dashing:
+	if move_dir == Vector2.ZERO and dashing_now:
 		move_dir = _last_non_zero_direction
 
 	_body.velocity = move_dir * current_speed
 	_body.move_and_slide()
-	_was_dashing = is_dashing
+	_was_dashing = dashing_now
 
 func try_dash() -> bool:
 	if not input_enabled:
@@ -74,6 +74,9 @@ func get_move_velocity() -> Vector2:
 	if _body == null:
 		return Vector2.ZERO
 	return _body.velocity
+
+func get_last_move_direction() -> Vector2:
+	return _last_non_zero_direction
 
 func set_input_enabled(value: bool) -> void:
 	input_enabled = value

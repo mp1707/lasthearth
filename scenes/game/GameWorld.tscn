@@ -2,6 +2,8 @@
 
 [ext_resource type="PackedScene" uid="uid://bygeqbmdkiv6j" path="res://scenes/world/Map.tscn" id="1_gl70c"]
 [ext_resource type="PackedScene" uid="uid://dhgjue4m48obn" path="res://scenes/hero/Hero.tscn" id="2_5ci18"]
+[ext_resource type="PackedScene" uid="uid://c4tdbkb4umgf5" path="res://scenes/components/HealthComponent.tscn" id="3_rxo1l"]
+[ext_resource type="PackedScene" uid="uid://cmysdqyb85wx1" path="res://scenes/components/HitboxComponent.tscn" id="4_earwm"]
 
 [node name="Node2D" type="Node2D" unique_id=1396017050]
 
@@ -23,3 +25,13 @@ limit_bottom = 1088
 
 [node name="Hero" parent="." unique_id=574482761 instance=ExtResource("2_5ci18")]
 position = Vector2(959, 545)
+
+[node name="Dummy" type="Node2D" parent="." unique_id=1284451991]
+position = Vector2(994, 545)
+metadata/_edit_group_ = true
+
+[node name="HealthComponent" parent="Dummy" unique_id=314093158 instance=ExtResource("3_rxo1l")]
+
+[node name="HitboxComponent" parent="Dummy" unique_id=1255404041 instance=ExtResource("4_earwm")]
+collision_layer = 16
+collision_mask = 8

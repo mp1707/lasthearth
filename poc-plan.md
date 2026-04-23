@@ -21,7 +21,7 @@
 - [x] **Phase 3** — Komponenten-Bibliothek
 - [x] **Phase 4** — Welt & Kamera
 - [x] **Phase 5** — Held-Bewegung (ohne Waffe)
-- [ ] **Phase 6** — Schwert & Hero-Combat
+- [x] **Phase 6** — Schwert & Hero-Combat
 - [ ] **Phase 7** — Erster Gegner (Goblin)
 - [ ] **Phase 8** — Haus
 - [ ] **Phase 9** — Bau-Slots & SlotManager
@@ -145,11 +145,11 @@ _Bezug: A§7, G§4._
 **Ziel:** Schwert als eigene Waffen-Scene, vom WeaponHolder instanziiert. Attack-Pattern „MeleeSwing".
 _Bezug: A§5.1, A§7, G§4._
 
-- [ ] `data/weapons/sword_basic.tres` (WeaponData) — Base-Damage, Rate, Range, Knockback
-- [ ] `scenes/hero/Sword.tscn` — Node2D mit Sprite + HurtboxComponent (aktiv nur während Swing-Frames)
-- [ ] `scripts/components/weapon_holder.gd` — `equip(weapon_data)`, instanziiert `weapon_scene`, free't die alte
-- [ ] Hero-StateMachine: neuer State `ATTACKING`, triggert Swing-Animation
-- [ ] Starter-Equip: Hero `_ready()` → `DataRegistry.get_weapon("sword_basic")` → `weapon_holder.equip(data)`
+- [x] `data/weapons/sword_basic.tres` (WeaponData) — Base-Damage, Rate, Range, Knockback
+- [x] `scenes/hero/Sword.tscn` — Node2D mit Sprite + HurtboxComponent (aktiv nur während Swing-Frames)
+- [x] `scripts/components/weapon_holder.gd` — `equip(weapon_data)`, instanziiert `weapon_scene`, free't die alte
+- [x] Hero-StateMachine: neuer State `ATTACKING`, triggert Swing-Animation
+- [x] Starter-Equip: Hero `_ready()` → `DataRegistry.get_weapon("sword_basic")` → `weapon_holder.equip(data)`
 
 **Spielbar-Check:** Play → `attack` löst sichtbaren Swing aus. Noch kein Gegner zum Treffen — zum Testen: temporäre Dummy-Node mit HealthComponent + Hitbox in die Map, Schaden erscheint in Konsole.
 

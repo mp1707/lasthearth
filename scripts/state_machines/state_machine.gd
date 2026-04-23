@@ -55,6 +55,9 @@ func transition_to(target_state: StringName, data: Dictionary = {}) -> bool:
 	state_changed.emit(previous_name, StringName(current_state.name))
 	return true
 
+func has_state(state_name: StringName) -> bool:
+	return _states.has(state_name)
+
 func _on_state_transition_requested(target_state: StringName, data: Dictionary) -> void:
 	transition_to(target_state, data)
 
