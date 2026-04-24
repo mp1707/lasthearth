@@ -26,7 +26,7 @@
 - [x] **Phase 8** — Haus
 - [x] **Phase 9** — Bau-Slots & SlotManager
 - [x] **Phase 10** — Erster Turm (Bogenturm)
-- [ ] **Phase 11** — WaveDirector & Nacht 1
+- [x] **Phase 11** — WaveDirector & Nacht 1
 - [ ] **Phase 12** — Day/Night-State-Machine
 - [ ] **Phase 13** — HUD, Gold-Drops & Pickup
 - [ ] **Phase 14** — Shop (minimal: Turm + Reroll)
@@ -222,12 +222,12 @@ _Bezug: A§10._
 **Ziel:** Strukturierter Gegner-Spawn via NightPlan, nicht mehr Debug-Spawn.
 _Bezug: A§12, G§3, G§9._
 
-- [ ] `data/waves/wave_north_goblins_10.tres` (WavePattern) — 10 Goblins aus Nord-Spawnzone, 0.5s Intervall
-- [ ] `data/waves/night_1.tres` (NightPlan) — Fraktion=goblins, 3 ScheduledWaves (N, O, W), kein Boss, kein Modifier
-- [ ] 4 Spawn-Zone-Marker in GameWorld (N/O/S/W)
-- [ ] `scripts/systems/wave_director.gd` (Node in GameWorld) — lauscht auf `night_started`, arbeitet `waves` ab, emittiert `night_ended` wenn alle Gegner weg
-- [ ] Object-Pool auch für Enemies (BaseEnemy-Pool, `acquire(data, pos)`, `release()`)
-- [ ] Debug-Key `N` → `EventBus.night_started.emit(1, night_1)`
+- [x] `data/waves/wave_north_goblins_10.tres` (WavePattern) — 10 Goblins aus Nord-Spawnzone, 0.5s Intervall
+- [x] `data/waves/night_1.tres` (NightPlan) — Fraktion=goblins, 3 ScheduledWaves (N, O, W), kein Boss, kein Modifier
+- [x] 4 Spawn-Zone-Marker in GameWorld (N/O/S/W)
+- [x] `scripts/systems/wave_director.gd` (Node in GameWorld) — lauscht auf `night_started`, arbeitet `waves` ab, emittiert `night_ended` wenn alle Gegner weg
+- [x] Object-Pool auch für Enemies (BaseEnemy-Pool, `acquire(data, pos)`, `release()`)
+- [x] Debug-Key `N` → `EventBus.night_started.emit(1, night_1)`
 
 **Spielbar-Check:** Taste N → Goblins spawnen gestaffelt aus drei Richtungen. Wenn alle tot, Konsole: „night_ended victory".
 

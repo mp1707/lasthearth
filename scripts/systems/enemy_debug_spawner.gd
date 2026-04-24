@@ -1,11 +1,14 @@
 extends Node2D
 class_name EnemyDebugSpawner
 
+@export var enabled: bool = false
 @export var enemy_id: StringName = &"goblin_basic"
 @export var spawn_action: StringName = &"debug_start_night"
 @export var spawn_parent_path: NodePath
 
 func _unhandled_input(event: InputEvent) -> void:
+	if not enabled:
+		return
 	if not event.is_action_pressed(spawn_action):
 		return
 	spawn_at(get_global_mouse_position())

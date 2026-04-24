@@ -6,8 +6,9 @@
 [ext_resource type="PackedScene" uid="uid://cky0r2ybbnc5b" path="res://scenes/world/BuildSlot.tscn" id="5_fa7sg"]
 [ext_resource type="Script" uid="uid://kboghkhvcdpl" path="res://scripts/systems/slot_manager.gd" id="6_bhlwk"]
 [ext_resource type="PackedScene" uid="uid://p2timo2axtoj" path="res://scenes/house/House.tscn" id="6_fa7sg"]
-[ext_resource type="Script" path="res://scripts/systems/pool.gd" id="7_pool"]
-[ext_resource type="Script" path="res://scripts/systems/debug_tower_placer.gd" id="8_debug_tower_placer"]
+[ext_resource type="Script" uid="uid://rt4i8cb6nfdc" path="res://scripts/systems/pool.gd" id="7_pool"]
+[ext_resource type="Script" uid="uid://c5wat22dcc8a7" path="res://scripts/systems/debug_tower_placer.gd" id="8_debug_tower_placer"]
+[ext_resource type="Script" uid="uid://cn4nk6fk56afq" path="res://scripts/systems/wave_director.gd" id="9_1p58o"]
 
 [node name="Node2D" type="Node2D" unique_id=1396017050]
 y_sort_enabled = true
@@ -37,7 +38,7 @@ metadata/_edit_group_ = true
 
 [node name="Hero" parent="." unique_id=574482761 groups=["hero"] instance=ExtResource("2_5ci18")]
 y_sort_enabled = true
-position = Vector2(1133, 545)
+position = Vector2(1075, 561)
 
 [node name="EnemyDebugSpawner" type="Node2D" parent="." unique_id=1277043954]
 script = ExtResource("5_earwm")
@@ -72,8 +73,28 @@ slot_id = &"slot_s"
 script = ExtResource("6_bhlwk")
 slot_parent_path = NodePath("../BuildSlots")
 
-[node name="ProjectilePool" type="Node" parent="."]
+[node name="ProjectilePool" type="Node" parent="." unique_id=1809831275]
 script = ExtResource("7_pool")
 
-[node name="DebugTowerPlacer" type="Node" parent="."]
+[node name="DebugTowerPlacer" type="Node" parent="." unique_id=331074873]
 script = ExtResource("8_debug_tower_placer")
+
+[node name="SpawnZones" type="Node2D" parent="." unique_id=608491047]
+
+[node name="north" type="Marker2D" parent="SpawnZones" unique_id=1909325017]
+position = Vector2(960, -32)
+
+[node name="east" type="Marker2D" parent="SpawnZones" unique_id=2078647886]
+position = Vector2(1952, 544)
+
+[node name="south" type="Marker2D" parent="SpawnZones" unique_id=2140614433]
+position = Vector2(960, 1120)
+
+[node name="west" type="Marker2D" parent="SpawnZones" unique_id=1213043404]
+position = Vector2(-32, 544)
+
+[node name="EnemyPool" type="Node" parent="." unique_id=1746484656]
+script = ExtResource("7_pool")
+
+[node name="WaveDirector" type="Node" parent="." unique_id=287789418]
+script = ExtResource("9_1p58o")

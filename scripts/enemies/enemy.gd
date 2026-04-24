@@ -2,6 +2,7 @@ extends CharacterBody2D
 class_name Enemy
 
 signal configured(data: EnemyData)
+signal released(enemy: Enemy)
 
 @export var enemy_data: EnemyData
 @export var target_path: NodePath
@@ -19,8 +20,13 @@ signal configured(data: EnemyData)
 var _is_dead: bool = false
 var _last_damage_source: Node
 var _retarget_time_left: float = 0.0
+var _pool_managed: bool = false
+var _default_collision_layer: int = 0
+var _default_collision_mask: int = 0
 
 func _ready() -> void:
+	_default_collision_layer = collision_layer
+	_default_collision_mask = collision_mask
 	add_to_group("enemy")
 
 	if health_component != null:
@@ -36,12 +42,15 @@ func _ready() -> void:
 	if enemy_data != null:
 		configure(enemy_data, target)
 
-	if has_node("/root/EventBus"):
-		var bus: EventBusSingleton = get_node("/root/EventBus")
-		bus.enemy_spawned.emit(self)
-
 func configure(data: EnemyData, target: Node2D = null) -> void:
 	enemy_data = data
+	_is_dead = false
+	_last_damage_source = null
+	_retarget_time_left = 0.0
+	visible = true
+	process_mode = Node.PROCESS_MODE_INHERIT
+	add_to_group("enemy")
+	_set_collision_active(true)
 
 	if health_component != null:
 		health_component.max_hp = data.max_hp
@@ -53,6 +62,7 @@ func configure(data: EnemyData, target: Node2D = null) -> void:
 	if movement_component != null:
 		movement_component.speed = data.move_speed
 		movement_component.movement_strategy = data.movement
+		movement_component.set_enabled(true)
 		if target != null:
 			movement_component.set_target(target)
 		else:
@@ -61,7 +71,14 @@ func configure(data: EnemyData, target: Node2D = null) -> void:
 	if loot_component != null:
 		loot_component.configure(data.gold_drop, data.xp_drop)
 
+	if state_machine != null and state_machine.has_state(&"SEEKING"):
+		state_machine.transition_to(&"SEEKING")
+
 	configured.emit(data)
+
+	if has_node("/root/EventBus"):
+		var bus: EventBusSingleton = get_node("/root/EventBus")
+		bus.enemy_spawned.emit(self)
 
 func seek_target(delta: float) -> void:
 	if _is_dead:
@@ -102,10 +119,50 @@ func die(killer: Node = null) -> void:
 		var bus: EventBusSingleton = get_node("/root/EventBus")
 		bus.enemy_died.emit(self, final_killer)
 
+	if _pool_managed:
+		call_deferred("_emit_released")
+		return
+
 	queue_free()
 
 func is_dead() -> bool:
 	return _is_dead
+
+func set_pool_managed(value: bool) -> void:
+	_pool_managed = value
+
+func reset_for_pool() -> void:
+	_is_dead = true
+	_last_damage_source = null
+	_retarget_time_left = 0.0
+	velocity = Vector2.ZERO
+	visible = false
+	process_mode = Node.PROCESS_MODE_DISABLED
+	remove_from_group("enemy")
+	_set_collision_active(false)
+	if movement_component != null:
+		movement_component.set_enabled(false)
+
+func _emit_released() -> void:
+	released.emit(self)
+
+func _set_collision_active(active: bool) -> void:
+	if active:
+		collision_layer = _default_collision_layer
+		collision_mask = _default_collision_mask
+	else:
+		collision_layer = 0
+		collision_mask = 0
+
+	for child: Node in get_children():
+		var collision_object: CollisionObject2D = child as CollisionObject2D
+		if collision_object != null:
+			collision_object.set_deferred("monitoring", active)
+			collision_object.set_deferred("monitorable", active)
+
+		var collision_shape: CollisionShape2D = child as CollisionShape2D
+		if collision_shape != null:
+			collision_shape.set_deferred("disabled", not active)
 
 func _on_damage_received(_amount: float, source: Node) -> void:
 	_last_damage_source = source
