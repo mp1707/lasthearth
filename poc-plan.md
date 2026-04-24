@@ -22,7 +22,7 @@
 - [x] **Phase 4** — Welt & Kamera
 - [x] **Phase 5** — Held-Bewegung (ohne Waffe)
 - [x] **Phase 6** — Schwert & Hero-Combat
-- [ ] **Phase 7** — Erster Gegner (Goblin)
+- [x] **Phase 7** — Erster Gegner (Goblin)
 - [ ] **Phase 8** — Haus
 - [ ] **Phase 9** — Bau-Slots & SlotManager
 - [ ] **Phase 10** — Erster Turm (Bogenturm)
@@ -160,12 +160,12 @@ _Bezug: A§5.1, A§7, G§4._
 **Ziel:** Eine `BaseEnemy.tscn`, parametrisiert via `EnemyData`. Läuft auf den Helden zu, greift an, stirbt.
 _Bezug: A§8, G§9._
 
-- [ ] `data/factions/goblins.tres` (FactionData)
-- [ ] `data/enemies/goblin_basic.tres` (EnemyData) — HP 30, Speed 50, Contact-Damage 10, Gold-Drop (1,3), Targeting=closest-hero, Movement=straight-line
-- [ ] `scenes/enemies/BaseEnemy.tscn` — `CharacterBody2D` + Sprite + HealthComponent + HitboxComponent + HurtboxComponent + EnemyMovementComponent + LootComponent
-- [ ] `scripts/state_machines/enemy/` → States `SEEKING`, `ATTACKING`, `DYING`
-- [ ] `enemy.gd`: `configure(data: EnemyData)` überträgt Werte auf Components beim Spawn
-- [ ] Temporär: Debug-Key spawned einen Goblin an Maus-Position (wird in Phase 11 ersetzt)
+- [x] `data/factions/goblins.tres` (FactionData)
+- [x] `data/enemies/goblin_basic.tres` (EnemyData) — HP 30, Speed 50, Contact-Damage 10, Gold-Drop (1,3), Targeting=closest-hero, Movement=straight-line
+- [x] `scenes/enemies/BaseEnemy.tscn` — `CharacterBody2D` + Sprite + HealthComponent + HitboxComponent + HurtboxComponent + EnemyMovementComponent + LootComponent
+- [x] `scripts/state_machines/enemy/` → States `SEEKING`, `ATTACKING`, `DYING`
+- [x] `enemy.gd`: `configure(data: EnemyData)` überträgt Werte auf Components beim Spawn
+- [x] Temporär: Debug-Key spawned einen Goblin an Maus-Position (wird in Phase 11 ersetzt)
 
 **Spielbar-Check:** Play → Goblin läuft auf Held zu. Schwert tötet ihn. Held wird bei Kontakt verletzt. Gold-Drop noch ohne Pickup (nur Konsole).
 

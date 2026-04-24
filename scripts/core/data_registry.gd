@@ -16,6 +16,12 @@ func get_by_id(id: StringName) -> Resource:
 func get_weapon(id: StringName) -> Resource:
 	return get_by_id(id)
 
+func get_enemy(id: StringName) -> Resource:
+	return get_by_id(id)
+
+func get_faction(id: StringName) -> Resource:
+	return get_by_id(id)
+
 func has_id(id: StringName) -> bool:
 	return _by_id.has(id)
 

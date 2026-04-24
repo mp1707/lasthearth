@@ -1,7 +1,7 @@
 extends HeroWeapon
 class_name SwordWeapon
 
-@export var hurtbox_path: NodePath = NodePath("HurtboxComponent")
+@export var hitbox_path: NodePath = NodePath("HitboxComponent")
 @export var animated_sprite_path: NodePath = NodePath("AnimatedSprite2D")
 @export var attack_duration: float = 0.25
 @export_range(0.0, 1.0, 0.01) var active_start_ratio: float = 0.2
@@ -11,7 +11,7 @@ class_name SwordWeapon
 @export var swing_down_animation: StringName = &"swing_down"
 @export var swing_right_animation: StringName = &"swing_right"
 
-var _hurtbox: HurtboxComponent
+var _hitbox: HitboxComponent
 var _animated_sprite: AnimatedSprite2D
 var _elapsed: float = 0.0
 var _is_attacking: bool = false
@@ -19,17 +19,17 @@ var _facing: StringName = &"down"
 var _warned_missing_animations: Dictionary = {}
 
 func _ready() -> void:
-	_hurtbox = get_node_or_null(hurtbox_path) as HurtboxComponent
+	_hitbox = get_node_or_null(hitbox_path) as HitboxComponent
 	_animated_sprite = get_node_or_null(animated_sprite_path) as AnimatedSprite2D
-	_set_hurtbox_enabled(false)
+	_set_hitbox_enabled(false)
 	_apply_overlay_pose()
 	visible = false
 	set_physics_process(false)
 
 func setup(hero: Hero, holder: WeaponHolder, data: WeaponData) -> void:
 	super.setup(hero, holder, data)
-	if _hurtbox != null and weapon_data != null:
-		_hurtbox.damage = weapon_data.base_damage
+	if _hitbox != null and weapon_data != null:
+		_hitbox.damage = weapon_data.base_damage
 
 func perform_attack(direction: Vector2) -> float:
 	var normalized_direction: Vector2 = direction.normalized()
@@ -43,7 +43,7 @@ func perform_attack(direction: Vector2) -> float:
 	visible = true
 	_play_attack_animation()
 	set_physics_process(true)
-	_set_hurtbox_enabled(false)
+	_set_hitbox_enabled(false)
 	return maxf(0.01, attack_duration)
 
 func _physics_process(delta: float) -> void:
@@ -54,7 +54,7 @@ func _physics_process(delta: float) -> void:
 	var duration: float = maxf(0.01, attack_duration)
 	var progress: float = clampf(_elapsed / duration, 0.0, 1.0)
 	var in_active_window: bool = progress >= active_start_ratio and progress <= active_end_ratio
-	_set_hurtbox_enabled(in_active_window)
+	_set_hitbox_enabled(in_active_window)
 
 	if progress >= 1.0:
 		_finish_attack()
@@ -62,15 +62,15 @@ func _physics_process(delta: float) -> void:
 func _finish_attack() -> void:
 	_is_attacking = false
 	set_physics_process(false)
-	_set_hurtbox_enabled(false)
+	_set_hitbox_enabled(false)
 	_stop_attack_animation()
 	visible = false
 
-func _set_hurtbox_enabled(value: bool) -> void:
-	if _hurtbox == null:
+func _set_hitbox_enabled(value: bool) -> void:
+	if _hitbox == null:
 		return
-	_hurtbox.monitoring = value
-	_hurtbox.monitorable = value
+	_hitbox.monitoring = value
+	_hitbox.monitorable = value
 
 func _play_attack_animation() -> void:
 	if _animated_sprite == null or _animated_sprite.sprite_frames == null:

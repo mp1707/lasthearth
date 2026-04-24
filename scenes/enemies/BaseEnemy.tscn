@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://cwufpduwyjrxc"]
+
+[ext_resource type="Script" uid="uid://rxf3ki1sewgc" path="res://scripts/enemies/enemy.gd" id="1_fgx8n"]
+[ext_resource type="PackedScene" uid="uid://c4tdbkb4umgf5" path="res://scenes/components/HealthComponent.tscn" id="2_idv4o"]
+[ext_resource type="Texture2D" uid="uid://g0h5lxwq0n6l" path="res://assets/sprites/hero.png" id="2_pmvjk"]
+[ext_resource type="PackedScene" uid="uid://cjy2rckh8ahct" path="res://scenes/components/HurtboxComponent.tscn" id="3_idv4o"]
+[ext_resource type="PackedScene" uid="uid://cmysdqyb85wx1" path="res://scenes/components/HitboxComponent.tscn" id="3_pmvjk"]
+[ext_resource type="Script" uid="uid://dswotdmtb8d3l" path="res://scripts/components/enemy_movement_component.gd" id="4_wn7hb"]
+[ext_resource type="Script" uid="uid://b10cwxoonll12" path="res://scripts/components/loot_component.gd" id="5_f75so"]
+[ext_resource type="Script" uid="uid://d0sh6tesipny0" path="res://scripts/state_machines/state_machine.gd" id="6_6y4d3"]
+[ext_resource type="Script" uid="uid://do7moq8gs7es2" path="res://scripts/state_machines/enemy/seeking_state.gd" id="7_tkf80"]
+[ext_resource type="Script" uid="uid://cg446cd3u77ry" path="res://scripts/state_machines/enemy/attacking_state.gd" id="8_re4ih"]
+[ext_resource type="Script" uid="uid://b2vbdfplelwgr" path="res://scripts/state_machines/enemy/dying_state.gd" id="9_qkfbr"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wn7hb"]
+atlas = ExtResource("2_pmvjk")
+region = Rect2(0, 0, 48, 48)
+
+[node name="BaseEnemy" type="CharacterBody2D" unique_id=500205747]
+script = ExtResource("1_fgx8n")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1714907044]
+modulate = Color(0.4067576, 0.65740114, 0.24177474, 1)
+texture = SubResource("AtlasTexture_wn7hb")
+
+[node name="HealthComponent" parent="." unique_id=314093158 instance=ExtResource("2_idv4o")]
+
+[node name="HurtboxComponent" parent="." unique_id=1016912757 instance=ExtResource("3_idv4o")]
+collision_mask = 128
+
+[node name="HitboxComponent" parent="." unique_id=1255404041 instance=ExtResource("3_pmvjk")]
+collision_layer = 256
+collision_mask = 8
+
+[node name="EnemyMovementComponent" type="Node" parent="." unique_id=1871687103]
+script = ExtResource("4_wn7hb")
+
+[node name="LootComponent" type="Node" parent="." unique_id=1195978607]
+script = ExtResource("5_f75so")
+
+[node name="StateMachine" type="Node" parent="." unique_id=2059119703]
+script = ExtResource("6_6y4d3")
+initial_state_node = NodePath("SEEKING")
+
+[node name="SEEKING" type="Node" parent="StateMachine" unique_id=1426218917]
+script = ExtResource("7_tkf80")
+
+[node name="ATTACKING" type="Node" parent="StateMachine" unique_id=142202048]
+script = ExtResource("8_re4ih")
+
+[node name="DYING" type="Node" parent="StateMachine" unique_id=2023157500]
+script = ExtResource("9_qkfbr")

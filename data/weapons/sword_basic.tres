@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="WeaponData" format=3 uid="uid://bajvj353mrxxm"]
 
-[ext_resource type="Script" path="res://scripts/resources/weapon_data.gd" id="1_v6pjq"]
-[ext_resource type="Script" path="res://scripts/resources/weapon_upgrade_level.gd" id="2_grh4s"]
+[ext_resource type="Script" uid="uid://b481d1hxj6vh7" path="res://scripts/resources/weapon_data.gd" id="1_v6pjq"]
+[ext_resource type="Script" uid="uid://j8daee8vaa4x" path="res://scripts/resources/weapon_upgrade_level.gd" id="2_grh4s"]
 [ext_resource type="PackedScene" uid="uid://d0rf5beefpl15" path="res://scenes/hero/Sword.tscn" id="3_grh4s"]
 
 [resource]

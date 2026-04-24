@@ -2,7 +2,7 @@ extends CharacterBody2D
 class_name Hero
 
 @onready var movement_component: MovementComponent = get_node("MovementComponent")
-@onready var hitbox_component: HitboxComponent = get_node("HitboxComponent")
+@onready var hurtbox_component: HurtboxComponent = get_node("HurtboxComponent")
 @onready var health_component: HealthComponent = get_node("HealthComponent")
 @onready var state_machine: StateMachine = get_node_or_null("StateMachine")
 @onready var weapon_holder: WeaponHolder = get_node("VisualRoot/WeaponHolder")
@@ -92,14 +92,16 @@ func finish_attack() -> void:
 		set_controls_enabled(true)
 
 func _on_i_frames_started(_duration: float) -> void:
-	hitbox_component.set_invincible(true)
+	hurtbox_component.set_invincible(true)
 
 func _on_i_frames_ended() -> void:
-	hitbox_component.set_invincible(false)
+	hurtbox_component.set_invincible(false)
 
 func _on_died(_source: Node) -> void:
 	_attack_locked = false
 	set_controls_enabled(false)
+	play_dead_animation()
+	print("Hero died")
 	if state_machine != null:
 		state_machine.transition_to(&"DEAD")
 	if has_node("/root/EventBus"):
@@ -147,6 +149,22 @@ func play_move_animation() -> void:
 func play_attack_animation(direction: Vector2) -> void:
 	_set_facing_from_vector(direction)
 	_play_facing_animation(&"attack", true)
+
+func play_dead_animation() -> void:
+	if _animated_sprite == null:
+		modulate = Color(1.0, 0.25, 0.25, 1.0)
+		return
+
+	var animation_name: StringName = &"dead"
+	if _animated_sprite.sprite_frames != null and _animated_sprite.sprite_frames.has_animation(animation_name):
+		_animated_sprite.flip_h = false
+		_animated_sprite.flip_v = false
+		_animated_sprite.play(animation_name)
+		_current_visual_animation = animation_name
+		return
+
+	_animated_sprite.stop()
+	_animated_sprite.modulate = Color(1.0, 0.25, 0.25, 1.0)
 
 func get_last_attack_direction() -> Vector2:
 	return _last_attack_direction

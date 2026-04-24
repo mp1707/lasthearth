@@ -1,0 +1,140 @@
+extends CharacterBody2D
+class_name Enemy
+
+signal configured(data: EnemyData)
+
+@export var enemy_data: EnemyData
+@export var target_path: NodePath
+@export var fallback_target_group: StringName = &"hero"
+
+@onready var health_component: HealthComponent = get_node_or_null("HealthComponent") as HealthComponent
+@onready var hitbox_component: HitboxComponent = get_node_or_null("HitboxComponent") as HitboxComponent
+@onready var hurtbox_component: HurtboxComponent = get_node_or_null("HurtboxComponent") as HurtboxComponent
+@onready var movement_component: EnemyMovementComponent = get_node_or_null("EnemyMovementComponent") as EnemyMovementComponent
+@onready var loot_component: LootComponent = get_node_or_null("LootComponent") as LootComponent
+@onready var state_machine: StateMachine = get_node_or_null("StateMachine") as StateMachine
+
+var _is_dead: bool = false
+var _last_damage_source: Node
+
+func _ready() -> void:
+	add_to_group("enemy")
+
+	if health_component != null:
+		health_component.died.connect(_on_died)
+
+	if hurtbox_component != null:
+		hurtbox_component.damage_received.connect(_on_damage_received)
+
+	var target: Node2D = _resolve_target()
+	if movement_component != null:
+		movement_component.set_target(target)
+
+	if enemy_data != null:
+		configure(enemy_data, target)
+
+	if has_node("/root/EventBus"):
+		var bus: EventBusSingleton = get_node("/root/EventBus")
+		bus.enemy_spawned.emit(self)
+
+func configure(data: EnemyData, target: Node2D = null) -> void:
+	enemy_data = data
+
+	if health_component != null:
+		health_component.max_hp = data.max_hp
+		health_component.reset_health()
+
+	if hitbox_component != null:
+		hitbox_component.damage = data.contact_damage
+
+	if movement_component != null:
+		movement_component.speed = data.move_speed
+		movement_component.movement_strategy = data.movement
+		if target != null:
+			movement_component.set_target(target)
+		elif movement_component.get_target() == null:
+			movement_component.set_target(_resolve_target())
+
+	if loot_component != null:
+		loot_component.configure(data.gold_drop, data.xp_drop)
+
+	configured.emit(data)
+
+func seek_target() -> void:
+	if _is_dead:
+		return
+	if movement_component == null:
+		return
+	movement_component.apply_movement(self)
+
+func stop_movement() -> void:
+	velocity = Vector2.ZERO
+	move_and_slide()
+	if movement_component != null:
+		movement_component.set_enabled(false)
+
+func die(killer: Node = null) -> void:
+	if _is_dead:
+		return
+	_is_dead = true
+	stop_movement()
+
+	var final_killer: Node = killer if killer != null else _last_damage_source
+	var gold: int = 0
+	if loot_component != null:
+		gold = loot_component.roll_gold()
+
+	var economy: Economy = _get_economy()
+	if gold > 0 and economy != null:
+		economy.add(gold, self)
+		print("Enemy dropped gold:", gold)
+
+	if has_node("/root/EventBus"):
+		var bus: EventBusSingleton = get_node("/root/EventBus")
+		bus.enemy_died.emit(self, final_killer)
+
+	queue_free()
+
+func is_dead() -> bool:
+	return _is_dead
+
+func _on_damage_received(_amount: float, source: Node) -> void:
+	_last_damage_source = source
+
+func _on_died(source: Node) -> void:
+	_last_damage_source = source
+	if state_machine != null and state_machine.has_state(&"DYING"):
+		state_machine.transition_to(&"DYING", {"killer": source})
+		return
+	die(source)
+
+func _resolve_target() -> Node2D:
+	if not target_path.is_empty():
+		var path_target: Node2D = get_node_or_null(target_path) as Node2D
+		if path_target != null:
+			return path_target
+
+	var grouped_nodes: Array[Node] = get_tree().get_nodes_in_group(fallback_target_group)
+	var candidates: Array[Node2D] = []
+	for node: Node in grouped_nodes:
+		var node_2d: Node2D = node as Node2D
+		if node_2d != null:
+			candidates.append(node_2d)
+
+	if enemy_data != null and enemy_data.targeting != null and enemy_data.targeting.has_method("pick_target"):
+		var picked_target: Variant = enemy_data.targeting.call("pick_target", self, candidates)
+		var picked_target_2d: Node2D = picked_target as Node2D
+		if picked_target_2d != null:
+			return picked_target_2d
+
+	if not candidates.is_empty():
+		return candidates[0]
+
+	return null
+
+func _get_economy() -> Economy:
+	if has_node("/root/EconomySingleton"):
+		return get_node("/root/EconomySingleton") as Economy
+	if has_node("/root/Economy"):
+		return get_node("/root/Economy") as Economy
+	return null

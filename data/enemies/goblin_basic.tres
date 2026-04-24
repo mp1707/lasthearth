@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3 uid="uid://coxdk1qw71d5v"]
+
+[ext_resource type="Script" uid="uid://byktu1lb70e0p" path="res://scripts/resources/enemy_data.gd" id="1_37msc"]
+[ext_resource type="PackedScene" uid="uid://cwufpduwyjrxc" path="res://scenes/enemies/BaseEnemy.tscn" id="2_h6iss"]
+[ext_resource type="Script" uid="uid://dp0pf6ds6qr0n" path="res://scripts/resources/target_closest.gd" id="3_lnw7i"]
+[ext_resource type="Script" uid="uid://b3btb4qy5rsb1" path="res://scripts/resources/straight_line.gd" id="4_fdvkn"]
+
+[sub_resource type="Resource" id="Resource_fdvkn"]
+script = ExtResource("4_fdvkn")
+
+[sub_resource type="Resource" id="Resource_h6iss"]
+script = ExtResource("3_lnw7i")
+
+[resource]
+script = ExtResource("1_37msc")
+id = &"goblin_basic"
+faction = &"goblins"
+enemy_scene = ExtResource("2_h6iss")
+max_hp = 30.0
+move_speed = 50.0
+contact_damage = 10.0
+gold_drop = Vector2i(1, 3)
+targeting = SubResource("Resource_h6iss")
+movement = SubResource("Resource_fdvkn")

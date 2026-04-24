@@ -1,18 +1,18 @@
 [gd_scene format=3 uid="uid://dhgjue4m48obn"]
 
-[ext_resource type="Script" path="res://scripts/hero/hero.gd" id="1_rosrw"]
+[ext_resource type="Script" uid="uid://cuot5kw46430m" path="res://scripts/hero/hero.gd" id="1_rosrw"]
 [ext_resource type="PackedScene" uid="uid://c4tdbkb4umgf5" path="res://scenes/components/HealthComponent.tscn" id="2_2j3b6"]
-[ext_resource type="PackedScene" uid="uid://cmysdqyb85wx1" path="res://scenes/components/HitboxComponent.tscn" id="3_ewaot"]
+[ext_resource type="PackedScene" uid="uid://cjy2rckh8ahct" path="res://scenes/components/HurtboxComponent.tscn" id="4_m85iq"]
 [ext_resource type="PackedScene" uid="uid://w0own1kndcee" path="res://scenes/components/MovementComponent.tscn" id="4_mas4d"]
 [ext_resource type="Texture2D" uid="uid://g0h5lxwq0n6l" path="res://assets/sprites/hero.png" id="5_p2ium"]
-[ext_resource type="Script" path="res://scripts/components/weapon_holder.gd" id="6_m85iq"]
-[ext_resource type="Script" path="res://scripts/state_machines/state_machine.gd" id="6_nwynp"]
-[ext_resource type="Script" path="res://scripts/state_machines/hero/idle_state.gd" id="7_7bi7q"]
-[ext_resource type="Script" path="res://scripts/state_machines/hero/moving_state.gd" id="8_m85iq"]
-[ext_resource type="Script" path="res://scripts/state_machines/hero/dashing_state.gd" id="9_aiugh"]
-[ext_resource type="Script" path="res://scripts/state_machines/hero/hurt_state.gd" id="10_2r6x1"]
-[ext_resource type="Script" path="res://scripts/state_machines/hero/dead_state.gd" id="11_dqhtd"]
-[ext_resource type="Script" path="res://scripts/state_machines/hero/attacking_state.gd" id="13_aiugh"]
+[ext_resource type="Script" uid="uid://34apner3swi1" path="res://scripts/components/weapon_holder.gd" id="6_m85iq"]
+[ext_resource type="Script" uid="uid://d0sh6tesipny0" path="res://scripts/state_machines/state_machine.gd" id="6_nwynp"]
+[ext_resource type="Script" uid="uid://cs344qsqag0bw" path="res://scripts/state_machines/hero/idle_state.gd" id="7_7bi7q"]
+[ext_resource type="Script" uid="uid://xydlc36evdly" path="res://scripts/state_machines/hero/moving_state.gd" id="8_m85iq"]
+[ext_resource type="Script" uid="uid://b5cw5ark0cht0" path="res://scripts/state_machines/hero/dashing_state.gd" id="9_aiugh"]
+[ext_resource type="Script" uid="uid://imis7if2sdw1" path="res://scripts/state_machines/hero/hurt_state.gd" id="10_2r6x1"]
+[ext_resource type="Script" uid="uid://ba6y00qffofts" path="res://scripts/state_machines/hero/dead_state.gd" id="11_dqhtd"]
+[ext_resource type="Script" uid="uid://iu8ugeuiymvt" path="res://scripts/state_machines/hero/attacking_state.gd" id="13_aiugh"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_m85iq"]
 atlas = ExtResource("5_p2ium")
@@ -193,11 +193,14 @@ script = ExtResource("1_rosrw")
 
 [node name="HealthComponent" parent="." unique_id=314093158 instance=ExtResource("2_2j3b6")]
 
-[node name="HitboxComponent" parent="." unique_id=1255404041 instance=ExtResource("3_ewaot")]
-
 [node name="MovementComponent" parent="." unique_id=125346406 instance=ExtResource("4_mas4d")]
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=934594395]
+
+[node name="HurtboxComponent" parent="." unique_id=1016912757 instance=ExtResource("4_m85iq")]
+collision_layer = 8
+collision_mask = 256
+damage_cooldown = 0.35
 
 [node name="VisualRoot" type="Node2D" parent="." unique_id=700314019]
 

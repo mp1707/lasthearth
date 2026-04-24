@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://d0rf5beefpl15"]
 
-[ext_resource type="Script" path="res://scripts/weapons/sword_weapon.gd" id="1_t3ahg"]
+[ext_resource type="Script" uid="uid://bqmj18habrkce" path="res://scripts/weapons/sword_weapon.gd" id="1_t3ahg"]
 [ext_resource type="Texture2D" uid="uid://beh12xmpqo1yn" path="res://assets/sprites/weaponSheet.png" id="2_e2sal"]
-[ext_resource type="PackedScene" uid="uid://cjy2rckh8ahct" path="res://scenes/components/HurtboxComponent.tscn" id="3_e2sal"]
+[ext_resource type="PackedScene" uid="uid://cmysdqyb85wx1" path="res://scenes/components/HitboxComponent.tscn" id="3_e2sal"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_e2sal"]
 atlas = ExtResource("2_e2sal")
@@ -92,4 +92,5 @@ script = ExtResource("1_t3ahg")
 sprite_frames = SubResource("SpriteFrames_c27f0")
 animation = &"swing_up"
 
-[node name="HurtboxComponent" parent="." unique_id=1016912757 instance=ExtResource("3_e2sal")]
+[node name="HitboxComponent" parent="." unique_id=1255404041 instance=ExtResource("3_e2sal")]
+collision_layer = 128

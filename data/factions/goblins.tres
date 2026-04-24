@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="FactionData" format=3 uid="uid://c006l0mcw7nt0"]
+
+[ext_resource type="Script" uid="uid://crp2utj6ctcni" path="res://scripts/resources/faction_data.gd" id="1_k56gj"]
+
+[resource]
+script = ExtResource("1_k56gj")
+id = &"goblins"
+display_name = "Goblins"
