@@ -3,7 +3,11 @@
 [ext_resource type="PackedScene" uid="uid://bygeqbmdkiv6j" path="res://scenes/world/Map.tscn" id="1_gl70c"]
 [ext_resource type="PackedScene" uid="uid://dhgjue4m48obn" path="res://scenes/hero/Hero.tscn" id="2_5ci18"]
 [ext_resource type="Script" uid="uid://d3e5bc2qvu5id" path="res://scripts/systems/enemy_debug_spawner.gd" id="5_earwm"]
+[ext_resource type="PackedScene" uid="uid://cky0r2ybbnc5b" path="res://scenes/world/BuildSlot.tscn" id="5_fa7sg"]
+[ext_resource type="Script" uid="uid://kboghkhvcdpl" path="res://scripts/systems/slot_manager.gd" id="6_bhlwk"]
 [ext_resource type="PackedScene" uid="uid://p2timo2axtoj" path="res://scenes/house/House.tscn" id="6_fa7sg"]
+[ext_resource type="Script" path="res://scripts/systems/pool.gd" id="7_pool"]
+[ext_resource type="Script" path="res://scripts/systems/debug_tower_placer.gd" id="8_debug_tower_placer"]
 
 [node name="Node2D" type="Node2D" unique_id=1396017050]
 y_sort_enabled = true
@@ -13,8 +17,10 @@ y_sort_enabled = true
 [node name="WorldBounds" type="Node2D" parent="." unique_id=346687291]
 
 [node name="BoundsRect" type="ColorRect" parent="WorldBounds" unique_id=2006901755]
-offset_right = 1920.0
-offset_bottom = 1088.0
+offset_left = -5.0
+offset_top = 16.0
+offset_right = 1915.0
+offset_bottom = 1104.0
 color = Color(0, 0.86, 0, 0.003921569)
 
 [node name="DebugCamera" type="Camera2D" parent="." unique_id=1993138725]
@@ -26,12 +32,48 @@ limit_bottom = 1088
 
 [node name="House" parent="." unique_id=1709155260 instance=ExtResource("6_fa7sg")]
 y_sort_enabled = true
-position = Vector2(890, 549)
+position = Vector2(975, 601)
 metadata/_edit_group_ = true
 
 [node name="Hero" parent="." unique_id=574482761 groups=["hero"] instance=ExtResource("2_5ci18")]
 y_sort_enabled = true
-position = Vector2(1034, 570)
+position = Vector2(1133, 545)
 
 [node name="EnemyDebugSpawner" type="Node2D" parent="." unique_id=1277043954]
 script = ExtResource("5_earwm")
+
+[node name="BuildSlots" type="Node2D" parent="." unique_id=821789925]
+
+[node name="Slot_NW" parent="BuildSlots" unique_id=577726494 instance=ExtResource("5_fa7sg")]
+position = Vector2(813, 488)
+slot_id = &"slot_nw"
+
+[node name="Slot_NE" parent="BuildSlots" unique_id=907424762 instance=ExtResource("5_fa7sg")]
+position = Vector2(1107, 484)
+slot_id = &"slot_ne"
+
+[node name="Slot_SE" parent="BuildSlots" unique_id=1478068094 instance=ExtResource("5_fa7sg")]
+position = Vector2(1103, 603)
+slot_id = &"slot_se"
+
+[node name="Slot_N" parent="BuildSlots" unique_id=1929470852 instance=ExtResource("5_fa7sg")]
+position = Vector2(966, 440)
+slot_id = &"slot_n"
+
+[node name="Slot_SW" parent="BuildSlots" unique_id=224372343 instance=ExtResource("5_fa7sg")]
+position = Vector2(814, 593)
+slot_id = &"slot_sw"
+
+[node name="Slot_S" parent="BuildSlots" unique_id=1164531892 instance=ExtResource("5_fa7sg")]
+position = Vector2(970, 652)
+slot_id = &"slot_s"
+
+[node name="SlotManager" type="Node" parent="." unique_id=1307830762]
+script = ExtResource("6_bhlwk")
+slot_parent_path = NodePath("../BuildSlots")
+
+[node name="ProjectilePool" type="Node" parent="."]
+script = ExtResource("7_pool")
+
+[node name="DebugTowerPlacer" type="Node" parent="."]
+script = ExtResource("8_debug_tower_placer")

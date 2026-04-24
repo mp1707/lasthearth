@@ -19,6 +19,9 @@ func get_weapon(id: StringName) -> Resource:
 func get_enemy(id: StringName) -> Resource:
 	return get_by_id(id)
 
+func get_tower(id: StringName) -> Resource:
+	return get_by_id(id)
+
 func get_faction(id: StringName) -> Resource:
 	return get_by_id(id)
 

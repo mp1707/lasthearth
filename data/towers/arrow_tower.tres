@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="TowerData" load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/tower_data.gd" id="1_tower_data"]
+[ext_resource type="PackedScene" path="res://scenes/towers/BaseTower.tscn" id="2_tower_scene"]
+[ext_resource type="PackedScene" path="res://scenes/projectiles/BaseProjectile.tscn" id="3_projectile_scene"]
+[ext_resource type="Script" path="res://scripts/resources/tower_level_data.gd" id="4_level_data"]
+
+[sub_resource type="Resource" id="TowerLevelData_level_1"]
+script = ExtResource("4_level_data")
+level = 1
+damage = 12.0
+attack_rate = 1.25
+tower_range = 165.0
+projectile_scene_override = ExtResource("3_projectile_scene")
+upgrade_cost = 35
+
+[sub_resource type="Resource" id="TowerLevelData_level_2"]
+script = ExtResource("4_level_data")
+level = 2
+damage = 18.0
+attack_rate = 1.6
+tower_range = 185.0
+projectile_scene_override = ExtResource("3_projectile_scene")
+upgrade_cost = 0
+
+[resource]
+script = ExtResource("1_tower_data")
+id = &"arrow_tower"
+display_name = "Bogenturm"
+category = 0
+tower_scene = ExtResource("2_tower_scene")
+cost = 50
+refund_ratio = 0.5
+levels = Array[ExtResource("4_level_data")]([SubResource("TowerLevelData_level_1"), SubResource("TowerLevelData_level_2")])

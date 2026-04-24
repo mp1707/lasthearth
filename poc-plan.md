@@ -24,8 +24,8 @@
 - [x] **Phase 6** — Schwert & Hero-Combat
 - [x] **Phase 7** — Erster Gegner (Goblin)
 - [x] **Phase 8** — Haus
-- [ ] **Phase 9** — Bau-Slots & SlotManager
-- [ ] **Phase 10** — Erster Turm (Bogenturm)
+- [x] **Phase 9** — Bau-Slots & SlotManager
+- [x] **Phase 10** — Erster Turm (Bogenturm)
 - [ ] **Phase 11** — WaveDirector & Nacht 1
 - [ ] **Phase 12** — Day/Night-State-Machine
 - [ ] **Phase 13** — HUD, Gold-Drops & Pickup
@@ -190,13 +190,13 @@ _Bezug: A§9, G§5._
 **Ziel:** 6 feste Slots um das Haus, je nach State highlightet, klickbar im Tag-Modus.
 _Bezug: A§9, G§6._
 
-- [ ] `scenes/world/BuildSlot.tscn` — Area2D + Sprite (leer/belegt) + Highlight-Sprite + Script `build_slot.gd`
-- [ ] `build_slot.gd`: `state: EMPTY|OCCUPIED`, `current_tower`, `place(tower_data, level=1)`, `remove()`, `upgrade()`
-- [ ] 6 Slot-Instanzen um das Haus herum platzieren (Hexagonal-Pattern, Abstand ~3 Tiles)
-- [ ] `scripts/systems/slot_manager.gd` (Node in GameWorld) — hält Array aller Slots, Signal `slot_clicked`
-- [ ] Highlight sichtbar nur während `phase == DAY`
+- [x] `scenes/world/BuildSlot.tscn` — Area2D + Sprite (leer/belegt) + Highlight-Sprite + Script `build_slot.gd`
+- [x] `build_slot.gd`: `state: EMPTY|OCCUPIED`, `current_tower`, `place(tower_data, level=1)`, `remove()`, `upgrade()`
+- [x] 6 Slot-Instanzen um das Haus herum platzieren (Hexagonal-Pattern, Abstand ~3 Tiles)
+- [x] `scripts/systems/slot_manager.gd` (Node in GameWorld) — hält Array aller Slots, Signal `slot_clicked`
+- [x] Highlight sichtbar nur während `phase == DAY`
 
-**Spielbar-Check:** Am Tag sind Slot-Outlines sichtbar. Klick auf leeren Slot loggt „slot X selected". Phase-Switch noch nicht da — temporär `phase=DAY` hartkodieren.
+**Spielbar-Check:** Am Tag sind Slot-Outlines sichtbar. Interaktion mit `E` auf einem leeren Slot loggt „slot X selected". Phase-Switch noch nicht da — temporär `phase=DAY` hartkodieren.
 
 ---
 
@@ -205,15 +205,15 @@ _Bezug: A§9, G§6._
 **Ziel:** Turm auf Slot platzieren (per Debug-Button), schießt automatisch auf nächsten Gegner.
 _Bezug: A§10._
 
-- [ ] `data/towers/arrow_tower.tres` (TowerData) — Cost 50, 2 Levels
-- [ ] `scenes/towers/BaseTower.tscn` — Node2D + Sprite + RangeArea (Area2D+CollisionShape) + TargetingComponent + WeaponComponent + UpgradeComponent
-- [ ] `scenes/projectiles/BaseProjectile.tscn` — Area2D + Sprite + `projectile_behavior.gd` (Linear), kollidiert mit Enemy-Hurtbox
-- [ ] TargetingComponent nutzt `TargetClosest`-Strategy, Kandidaten = Enemies in RangeArea
-- [ ] WeaponComponent: Cooldown-Timer, bei Fire → `BaseProjectile` instanziieren
-- [ ] Object-Pool für Projektile (A§8 Hinweis: ab POC) — einfaches Pool-Script in `scripts/systems/pool.gd`
-- [ ] Debug-Button: platziert Bogenturm auf ausgewähltem Slot
+- [x] `data/towers/arrow_tower.tres` (TowerData) — Cost 50, 2 Levels
+- [x] `scenes/towers/BaseTower.tscn` — Node2D + Sprite + RangeArea (Area2D+CollisionShape) + TargetingComponent + WeaponComponent + UpgradeComponent
+- [x] `scenes/projectiles/BaseProjectile.tscn` — Area2D + Sprite + `projectile_behavior.gd` (Linear), kollidiert mit Enemy-Hurtbox
+- [x] TargetingComponent nutzt `TargetClosest`-Strategy, Kandidaten = Enemies in RangeArea
+- [x] WeaponComponent: Cooldown-Timer, bei Fire → `BaseProjectile` instanziieren
+- [x] Object-Pool für Projektile (A§8 Hinweis: ab POC) — einfaches Pool-Script in `scripts/systems/pool.gd`
+- [x] Debug-Button: platziert Bogenturm auf ausgewähltem Slot
 
-**Spielbar-Check:** Turm auf Slot → schießt auf nahe Goblins, trifft, tötet. Turm-Range-Kreis sichtbar (Debug-Draw ok).
+**Spielbar-Check:** Interaktion mit leerem Slot platziert testweise den Bogenturm. Turm auf Slot → schießt auf nahe Goblins, trifft, tötet. Turm-Range-Kreis sichtbar (Debug-Draw ok).
 
 ---
 

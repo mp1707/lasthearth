@@ -1,8 +1,7 @@
 extends Resource
-class_name ProjectileBehavior
 
-func step(projectile: Node2D, direction: Vector2, speed: float, delta: float) -> void:
-	_ = projectile
+func step(projectile_node: Node2D, direction: Vector2, speed: float, delta: float) -> void:
+	_ = projectile_node
 	_ = direction
 	_ = speed
 	_ = delta

@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://ue2tij1xy5wb"]
+
+[ext_resource type="Script" uid="uid://krblcjxdabxs" path="res://scripts/projectiles/base_projectile.gd" id="1_projectile"]
+[ext_resource type="Script" uid="uid://xbo054x7f0m0" path="res://scripts/components/hitbox_component.gd" id="2_hitbox"]
+[ext_resource type="Texture2D" uid="uid://beh12xmpqo1yn" path="res://assets/sprites/weaponSheet.png" id="3_texture"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_hit"]
+radius = 5.0
+
+[node name="BaseProjectile" type="Node2D" unique_id=1269434347]
+script = ExtResource("1_projectile")
+lifetime = 2.5
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=506453912]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_texture")
+region_enabled = true
+region_rect = Rect2(217.18, 49.63, 6.32, 16.72)
+
+[node name="HitboxComponent" type="Area2D" parent="." unique_id=116939166]
+collision_layer = 128
+collision_mask = 0
+script = ExtResource("2_hitbox")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitboxComponent" unique_id=2078705285]
+shape = SubResource("CircleShape2D_hit")

@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://cky0r2ybbnc5b"]
+
+[ext_resource type="Script" uid="uid://dhvqu8v07uyan" path="res://scripts/world/build_slot.gd" id="1_04pqm"]
+[ext_resource type="Texture2D" uid="uid://2qjxagb8r2n4" path="res://assets/sprites/exterior.png" id="2_owu5u"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_71ifg"]
+atlas = ExtResource("2_owu5u")
+region = Rect2(1.84, 224.88, 45.84, 48.02)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ycg6p"]
+radius = 28.0
+
+[node name="BuildSlot" type="Area2D" unique_id=577726494]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_04pqm")
+
+[node name="EmptySprite" type="Sprite2D" parent="." unique_id=2035928383]
+texture = ExtResource("2_owu5u")
+region_enabled = true
+region_rect = Rect2(1.4, 270.58, 45, 50)
+
+[node name="HighlightSprite" type="Sprite2D" parent="." unique_id=1650124442]
+modulate = Color(1.3382875, 1.3382875, 1.3382875, 1)
+texture = ExtResource("2_owu5u")
+region_enabled = true
+region_rect = Rect2(1.4, 270.58, 45, 50)
+
+[node name="OccupiedSprite" type="Sprite2D" parent="." unique_id=1518040479]
+texture = SubResource("AtlasTexture_71ifg")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=318427325]
+shape = SubResource("CircleShape2D_ycg6p")
