@@ -7,6 +7,7 @@ signal wave_finished(wave: WavePattern)
 @export var spawn_parent_path: NodePath = ^".."
 @export var spawn_zones_parent_path: NodePath = ^"../SpawnZones"
 @export var enemy_pool_path: NodePath = ^"../EnemyPool"
+@export var debug_start_enabled: bool = false
 @export var debug_start_action: StringName = &"debug_start_night"
 @export var debug_night_plan_id: StringName = &"night_1"
 
@@ -24,8 +25,12 @@ func _ready() -> void:
 	if bus != null:
 		bus.night_started.connect(_on_night_started)
 		bus.enemy_died.connect(_on_enemy_died)
+		bus.hero_died.connect(_on_defeat)
+		bus.house_destroyed.connect(_on_defeat)
 
 func _unhandled_input(event: InputEvent) -> void:
+	if not debug_start_enabled:
+		return
 	if debug_start_action == StringName():
 		return
 	if not event.is_action_pressed(debug_start_action):
@@ -88,6 +93,11 @@ func _on_enemy_died(_enemy: Node, _killer: Node) -> void:
 	if _active_plan == null:
 		return
 	_alive_enemies = maxi(0, _alive_enemies - 1)
+
+func _on_defeat() -> void:
+	if _active_plan == null:
+		return
+	_finish_night(&"defeat")
 
 func _process_wave_state(state: Dictionary) -> void:
 	if bool(state.get("finished", false)):

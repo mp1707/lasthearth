@@ -27,7 +27,7 @@
 - [x] **Phase 9** — Bau-Slots & SlotManager
 - [x] **Phase 10** — Erster Turm (Bogenturm)
 - [x] **Phase 11** — WaveDirector & Nacht 1
-- [ ] **Phase 12** — Day/Night-State-Machine
+- [x] **Phase 12** — Day/Night-State-Machine
 - [ ] **Phase 13** — HUD, Gold-Drops & Pickup
 - [ ] **Phase 14** — Shop (minimal: Turm + Reroll)
 - [ ] **Phase 15** — Zweiter Turm (Frost-Totem) + Upgrade-Pfad
@@ -238,11 +238,11 @@ _Bezug: A§12, G§3, G§9._
 **Ziel:** Sauberer Flow DAY ⇄ NIGHT via Controller, nicht mehr Debug-Keys.
 _Bezug: A§13._
 
-- [ ] `scripts/systems/day_night_controller.gd` (Node in GameWorld), nutzt generische StateMachine aus Phase 3
-- [ ] States: `DayState`, `NightState`, `GameOverState`
-- [ ] `DayState.enter`: Slot-Highlights an, ShopScreen öffnen (Stub reicht erstmal), „Start Night"-Button aktiv
-- [ ] `NightState.enter`: Slot-Highlights aus, WaveDirector startet mit aktuellem NightPlan
-- [ ] Transitions: Button → night_started ; WaveDirector.night_ended → day_started (mit GameState.current_night++) ; hero_died / house_destroyed → GameOverState
+- [x] `scripts/systems/day_night_controller.gd` (Node in GameWorld), nutzt generische StateMachine aus Phase 3
+- [x] States: `DayState`, `NightState`, `GameOverState`
+- [x] `DayState.enter`: Slot-Highlights an, ShopScreen öffnen (Stub reicht erstmal), „Start Night"-Button aktiv
+- [x] `NightState.enter`: Slot-Highlights aus, WaveDirector startet mit aktuellem NightPlan
+- [x] Transitions: Button → night_started ; WaveDirector.night_ended → day_started (mit GameState.current_night++) ; hero_died / house_destroyed → GameOverState
 
 **Spielbar-Check:** Spielstart → DAY, Button „Start Night" sichtbar. Klick → Nacht läuft. Alle Gegner tot → zurück in DAY, Night-Counter auf 2.
 

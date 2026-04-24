@@ -9,6 +9,11 @@
 [ext_resource type="Script" uid="uid://rt4i8cb6nfdc" path="res://scripts/systems/pool.gd" id="7_pool"]
 [ext_resource type="Script" uid="uid://c5wat22dcc8a7" path="res://scripts/systems/debug_tower_placer.gd" id="8_debug_tower_placer"]
 [ext_resource type="Script" uid="uid://cn4nk6fk56afq" path="res://scripts/systems/wave_director.gd" id="9_1p58o"]
+[ext_resource type="Script" uid="uid://cdhysa0dndl5d" path="res://scripts/systems/day_night_controller.gd" id="10_w0kxl"]
+[ext_resource type="Script" uid="uid://d0sh6tesipny0" path="res://scripts/state_machines/state_machine.gd" id="11_b4r4x"]
+[ext_resource type="Script" uid="uid://curbc3qf6kxh4" path="res://scripts/state_machines/day_night/day_state.gd" id="12_cpsoq"]
+[ext_resource type="Script" uid="uid://btv883nm2qsed" path="res://scripts/state_machines/day_night/night_state.gd" id="13_v2s5n"]
+[ext_resource type="Script" uid="uid://bmg13uhum8o4n" path="res://scripts/state_machines/day_night/game_over_state.gd" id="14_7y25e"]
 
 [node name="Node2D" type="Node2D" unique_id=1396017050]
 y_sort_enabled = true
@@ -98,3 +103,42 @@ script = ExtResource("7_pool")
 
 [node name="WaveDirector" type="Node" parent="." unique_id=287789418]
 script = ExtResource("9_1p58o")
+
+[node name="FlowUI" type="CanvasLayer" parent="." unique_id=1274261058]
+
+[node name="StartNightButton" type="Button" parent="FlowUI" unique_id=1740998201]
+offset_right = 8.0
+offset_bottom = 8.0
+text = "Start Night"
+
+[node name="ShopStub" type="Control" parent="FlowUI" unique_id=1810825486]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Label" type="Label" parent="FlowUI/ShopStub" unique_id=55116238]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 42.0
+offset_right = 81.0
+offset_bottom = 65.0
+text = "Shop Stub"
+
+[node name="DayNightController" type="Node" parent="." unique_id=280253243]
+script = ExtResource("10_w0kxl")
+start_night_button_path = NodePath("../FlowUI/StartNightButton")
+shop_stub_path = NodePath("../FlowUI/ShopStub")
+
+[node name="StateMachine" type="Node" parent="DayNightController" unique_id=972547938]
+script = ExtResource("11_b4r4x")
+initial_state_node = NodePath("DAY")
+
+[node name="DAY" type="Node" parent="DayNightController/StateMachine" unique_id=1495128512]
+script = ExtResource("12_cpsoq")
+
+[node name="NIGHT" type="Node" parent="DayNightController/StateMachine" unique_id=1275958611]
+script = ExtResource("13_v2s5n")
+
+[node name="GAME_OVER" type="Node" parent="DayNightController/StateMachine" unique_id=863044689]
+script = ExtResource("14_7y25e")
