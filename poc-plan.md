@@ -23,7 +23,7 @@
 - [x] **Phase 5** — Held-Bewegung (ohne Waffe)
 - [x] **Phase 6** — Schwert & Hero-Combat
 - [x] **Phase 7** — Erster Gegner (Goblin)
-- [ ] **Phase 8** — Haus
+- [x] **Phase 8** — Haus
 - [ ] **Phase 9** — Bau-Slots & SlotManager
 - [ ] **Phase 10** — Erster Turm (Bogenturm)
 - [ ] **Phase 11** — WaveDirector & Nacht 1
@@ -176,10 +176,10 @@ _Bezug: A§8, G§9._
 **Ziel:** Zentrales Gebäude mit HP, Gegner priorisieren es, wenn näher.
 _Bezug: A§9, G§5._
 
-- [ ] `scenes/house/House.tscn` — `StaticBody2D` + Sprite (drei Damage-Stufen optional, erstmal eine) + HealthComponent + HurtboxComponent
-- [ ] Targeting für Enemies erweitern: „näher von Held und Haus" (neue Strategy `target_closest_priority`)
-- [ ] House-Script: `died` → `EventBus.house_destroyed`
-- [ ] Haus zentral in GameWorld platzieren
+- [x] `scenes/house/House.tscn` — `StaticBody2D` + Sprite (drei Damage-Stufen optional, erstmal eine) + HealthComponent + HurtboxComponent
+- [x] Targeting für Enemies erweitern: „näher von Held und Haus" (neue Strategy `target_closest_priority`)
+- [x] House-Script: `died` → `EventBus.house_destroyed`
+- [x] Haus zentral in GameWorld platzieren
 
 **Spielbar-Check:** Goblin läuft aufs Haus zu, wenn Held weiter weg ist. Haus verliert HP, zerstört sich, Konsole: „house_destroyed".
 

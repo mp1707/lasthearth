@@ -2,11 +2,11 @@
 
 [ext_resource type="PackedScene" uid="uid://bygeqbmdkiv6j" path="res://scenes/world/Map.tscn" id="1_gl70c"]
 [ext_resource type="PackedScene" uid="uid://dhgjue4m48obn" path="res://scenes/hero/Hero.tscn" id="2_5ci18"]
-[ext_resource type="PackedScene" uid="uid://c4tdbkb4umgf5" path="res://scenes/components/HealthComponent.tscn" id="3_rxo1l"]
-[ext_resource type="PackedScene" uid="uid://cmysdqyb85wx1" path="res://scenes/components/HitboxComponent.tscn" id="4_earwm"]
 [ext_resource type="Script" uid="uid://d3e5bc2qvu5id" path="res://scripts/systems/enemy_debug_spawner.gd" id="5_earwm"]
+[ext_resource type="PackedScene" uid="uid://p2timo2axtoj" path="res://scenes/house/House.tscn" id="6_fa7sg"]
 
 [node name="Node2D" type="Node2D" unique_id=1396017050]
+y_sort_enabled = true
 
 [node name="Map" parent="." unique_id=736892957 instance=ExtResource("1_gl70c")]
 
@@ -24,19 +24,14 @@ limit_top = 0
 limit_right = 1920
 limit_bottom = 1088
 
-[node name="Hero" parent="." unique_id=574482761 groups=["hero"] instance=ExtResource("2_5ci18")]
-position = Vector2(959, 545)
-
-[node name="Dummy" type="Node2D" parent="." unique_id=1284451991]
-position = Vector2(994, 545)
+[node name="House" parent="." unique_id=1709155260 instance=ExtResource("6_fa7sg")]
+y_sort_enabled = true
+position = Vector2(890, 549)
 metadata/_edit_group_ = true
 
-[node name="HealthComponent" parent="Dummy" unique_id=314093158 instance=ExtResource("3_rxo1l")]
-
-[node name="HitboxComponent" parent="Dummy" unique_id=1255404041 instance=ExtResource("4_earwm")]
-collision_layer = 16
-collision_mask = 8
+[node name="Hero" parent="." unique_id=574482761 groups=["hero"] instance=ExtResource("2_5ci18")]
+y_sort_enabled = true
+position = Vector2(1034, 570)
 
 [node name="EnemyDebugSpawner" type="Node2D" parent="." unique_id=1277043954]
 script = ExtResource("5_earwm")
-target_path = NodePath("../Hero")

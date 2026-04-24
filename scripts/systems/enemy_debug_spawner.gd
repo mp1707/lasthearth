@@ -3,7 +3,6 @@ class_name EnemyDebugSpawner
 
 @export var enemy_id: StringName = &"goblin_basic"
 @export var spawn_action: StringName = &"debug_start_night"
-@export var target_path: NodePath
 @export var spawn_parent_path: NodePath
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -29,7 +28,7 @@ func spawn_at(spawn_position: Vector2) -> Enemy:
 	var parent_node: Node = _resolve_spawn_parent()
 	parent_node.add_child(enemy)
 	enemy.global_position = spawn_position
-	enemy.configure(enemy_data, _resolve_target())
+	enemy.configure(enemy_data)
 	return enemy
 
 func _get_enemy_data() -> EnemyData:
@@ -38,11 +37,6 @@ func _get_enemy_data() -> EnemyData:
 
 	var registry: DataRegistry = get_node("/root/DataRegistrySingleton")
 	return registry.get_enemy(enemy_id) as EnemyData
-
-func _resolve_target() -> Node2D:
-	if target_path.is_empty():
-		return null
-	return get_node_or_null(target_path) as Node2D
 
 func _resolve_spawn_parent() -> Node:
 	if spawn_parent_path.is_empty():

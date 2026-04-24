@@ -102,6 +102,7 @@ debug_start_night={
 2d_physics/layer_7="TowerRange"
 2d_physics/layer_8="HeroHitbox"
 2d_physics/layer_9="EnemyHitbox"
+2d_physics/layer_10="HouseHurtbox"
 
 [physics]
 

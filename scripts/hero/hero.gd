@@ -50,7 +50,7 @@ func _process(_delta: float) -> void:
 	finish_attack()
 
 func is_moving() -> bool:
-	return movement_component.get_move_velocity().length_squared() > 0.0001
+	return movement_component.get_input_direction().length_squared() > 0.0001
 
 func is_dashing() -> bool:
 	return movement_component.is_dashing()
@@ -143,7 +143,7 @@ func play_idle_animation() -> void:
 	_play_facing_animation(&"idle", false)
 
 func play_move_animation() -> void:
-	_update_facing_from_move_velocity()
+	_update_facing_from_input()
 	_play_facing_animation(&"move", false)
 
 func play_attack_animation(direction: Vector2) -> void:
@@ -169,11 +169,11 @@ func play_dead_animation() -> void:
 func get_last_attack_direction() -> Vector2:
 	return _last_attack_direction
 
-func _update_facing_from_move_velocity() -> void:
-	var move_velocity: Vector2 = movement_component.get_move_velocity()
-	if move_velocity.length_squared() <= 0.0001:
+func _update_facing_from_input() -> void:
+	var input_direction: Vector2 = movement_component.get_input_direction()
+	if input_direction.length_squared() <= 0.0001:
 		return
-	_set_facing_from_vector(move_velocity)
+	_set_facing_from_vector(input_direction)
 
 func _set_facing_from_vector(direction: Vector2) -> void:
 	if direction == Vector2.ZERO:

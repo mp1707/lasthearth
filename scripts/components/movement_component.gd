@@ -15,6 +15,7 @@ signal i_frames_ended()
 
 var _dash_time_left: float = 0.0
 var _cooldown_time_left: float = 0.0
+var _current_input_vector: Vector2 = Vector2.ZERO
 var _last_non_zero_direction: Vector2 = Vector2.RIGHT
 var _was_dashing: bool = false
 
@@ -33,6 +34,7 @@ func _physics_process(delta: float) -> void:
 	var dashing_now: bool = _dash_time_left > 0.0
 
 	var input_vector: Vector2 = _read_input_vector() if input_enabled else Vector2.ZERO
+	_current_input_vector = input_vector
 	move_input_changed.emit(input_vector)
 
 	if input_vector != Vector2.ZERO:
@@ -77,6 +79,11 @@ func get_move_velocity() -> Vector2:
 
 func get_last_move_direction() -> Vector2:
 	return _last_non_zero_direction
+
+func get_input_direction() -> Vector2:
+	if input_enabled:
+		return _read_input_vector()
+	return _current_input_vector
 
 func set_input_enabled(value: bool) -> void:
 	input_enabled = value

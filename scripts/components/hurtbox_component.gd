@@ -16,6 +16,12 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	_cooldown_left = maxf(0.0, _cooldown_left - delta)
+	if _cooldown_left > 0.0:
+		return
+
+	for area: Area2D in get_overlapping_areas():
+		if _try_receive_damage(area):
+			return
 
 func set_invincible(value: bool) -> void:
 	invincible = value
@@ -24,16 +30,22 @@ func _on_area_entered(area: Area2D) -> void:
 	if invincible or _cooldown_left > 0.0:
 		return
 
+	_try_receive_damage(area)
+
+func _try_receive_damage(area: Area2D) -> bool:
+	if invincible or _cooldown_left > 0.0:
+		return false
+
 	var hitbox: HitboxComponent = area as HitboxComponent
 	if hitbox == null:
-		return
+		return false
 
 	var source: Node = hitbox.get_parent()
 	var owner_node: Node = get_parent()
 	if source == owner_node:
-		return
+		return false
 	if owner_node != null and owner_node.is_ancestor_of(source):
-		return
+		return false
 
 	var amount: float = hitbox.get_damage()
 	_cooldown_left = maxf(0.0, damage_cooldown)
@@ -48,6 +60,7 @@ func _on_area_entered(area: Area2D) -> void:
 		bus.damage_dealt.emit(get_parent(), amount, source)
 
 	hitbox.damage_applied.emit(get_parent(), amount)
+	return true
 
 func _resolve_health_component() -> HealthComponent:
 	if not health_component_path.is_empty():

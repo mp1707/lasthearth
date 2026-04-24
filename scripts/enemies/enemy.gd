@@ -6,6 +6,8 @@ signal configured(data: EnemyData)
 @export var enemy_data: EnemyData
 @export var target_path: NodePath
 @export var fallback_target_group: StringName = &"hero"
+@export var fallback_target_groups: Array[StringName] = [&"hero", &"house"]
+@export var retarget_interval: float = 0.25
 
 @onready var health_component: HealthComponent = get_node_or_null("HealthComponent") as HealthComponent
 @onready var hitbox_component: HitboxComponent = get_node_or_null("HitboxComponent") as HitboxComponent
@@ -16,6 +18,7 @@ signal configured(data: EnemyData)
 
 var _is_dead: bool = false
 var _last_damage_source: Node
+var _retarget_time_left: float = 0.0
 
 func _ready() -> void:
 	add_to_group("enemy")
@@ -52,19 +55,25 @@ func configure(data: EnemyData, target: Node2D = null) -> void:
 		movement_component.movement_strategy = data.movement
 		if target != null:
 			movement_component.set_target(target)
-		elif movement_component.get_target() == null:
-			movement_component.set_target(_resolve_target())
+		else:
+			_apply_target(_resolve_target())
 
 	if loot_component != null:
 		loot_component.configure(data.gold_drop, data.xp_drop)
 
 	configured.emit(data)
 
-func seek_target() -> void:
+func seek_target(delta: float) -> void:
 	if _is_dead:
 		return
 	if movement_component == null:
 		return
+
+	_retarget_time_left = maxf(0.0, _retarget_time_left - delta)
+	if _retarget_time_left <= 0.0:
+		_apply_target(_resolve_target())
+		_retarget_time_left = retarget_interval
+
 	movement_component.apply_movement(self)
 
 func stop_movement() -> void:
@@ -114,12 +123,13 @@ func _resolve_target() -> Node2D:
 		if path_target != null:
 			return path_target
 
-	var grouped_nodes: Array[Node] = get_tree().get_nodes_in_group(fallback_target_group)
 	var candidates: Array[Node2D] = []
-	for node: Node in grouped_nodes:
-		var node_2d: Node2D = node as Node2D
-		if node_2d != null:
-			candidates.append(node_2d)
+	for group_name: StringName in _get_target_groups():
+		var grouped_nodes: Array[Node] = get_tree().get_nodes_in_group(group_name)
+		for node: Node in grouped_nodes:
+			var node_2d: Node2D = node as Node2D
+			if node_2d != null and not candidates.has(node_2d):
+				candidates.append(node_2d)
 
 	if enemy_data != null and enemy_data.targeting != null and enemy_data.targeting.has_method("pick_target"):
 		var picked_target: Variant = enemy_data.targeting.call("pick_target", self, candidates)
@@ -131,6 +141,28 @@ func _resolve_target() -> Node2D:
 		return candidates[0]
 
 	return null
+
+func _get_target_groups() -> Array[StringName]:
+	if not fallback_target_groups.is_empty():
+		return fallback_target_groups
+	if fallback_target_group != StringName():
+		return [fallback_target_group]
+	return []
+
+func _apply_target(target: Node2D) -> void:
+	if movement_component == null:
+		return
+	if target == null:
+		movement_component.set_target(null)
+		return
+
+	movement_component.set_target(target)
+	if target.has_method("get_target_position"):
+		var target_position: Variant = target.call("get_target_position", self)
+		if typeof(target_position) == TYPE_VECTOR2:
+			movement_component.set_target_position(target_position)
+			return
+	movement_component.clear_target_position()
 
 func _get_economy() -> Economy:
 	if has_node("/root/EconomySingleton"):

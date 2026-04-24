@@ -16,12 +16,18 @@
 atlas = ExtResource("2_pmvjk")
 region = Rect2(0, 0, 48, 48)
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_pmvjk"]
+
 [node name="BaseEnemy" type="CharacterBody2D" unique_id=500205747]
+collision_layer = 4
 script = ExtResource("1_fgx8n")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1714907044]
 modulate = Color(0.4067576, 0.65740114, 0.24177474, 1)
 texture = SubResource("AtlasTexture_wn7hb")
+
+[node name="BodyCollisionShape2D" type="CollisionShape2D" parent="." unique_id=1796775788]
+shape = SubResource("CircleShape2D_pmvjk")
 
 [node name="HealthComponent" parent="." unique_id=314093158 instance=ExtResource("2_idv4o")]
 
@@ -30,7 +36,7 @@ collision_mask = 128
 
 [node name="HitboxComponent" parent="." unique_id=1255404041 instance=ExtResource("3_pmvjk")]
 collision_layer = 256
-collision_mask = 8
+collision_mask = 520
 
 [node name="EnemyMovementComponent" type="Node" parent="." unique_id=1871687103]
 script = ExtResource("4_wn7hb")

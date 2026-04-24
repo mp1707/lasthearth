@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://byktu1lb70e0p" path="res://scripts/resources/enemy_data.gd" id="1_37msc"]
 [ext_resource type="PackedScene" uid="uid://cwufpduwyjrxc" path="res://scenes/enemies/BaseEnemy.tscn" id="2_h6iss"]
-[ext_resource type="Script" uid="uid://dp0pf6ds6qr0n" path="res://scripts/resources/target_closest.gd" id="3_lnw7i"]
+[ext_resource type="Script" path="res://scripts/resources/target_closest_priority.gd" id="3_lnw7i"]
 [ext_resource type="Script" uid="uid://b3btb4qy5rsb1" path="res://scripts/resources/straight_line.gd" id="4_fdvkn"]
 
 [sub_resource type="Resource" id="Resource_fdvkn"]
@@ -10,6 +10,8 @@ script = ExtResource("4_fdvkn")
 
 [sub_resource type="Resource" id="Resource_h6iss"]
 script = ExtResource("3_lnw7i")
+hero_weight = 1.0
+house_weight = 1.0
 
 [resource]
 script = ExtResource("1_37msc")

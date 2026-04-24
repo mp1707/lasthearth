@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://p2timo2axtoj"]
+
+[ext_resource type="Script" uid="uid://c34x177ac28w5" path="res://scripts/house/house.gd" id="1_c3ogi"]
+[ext_resource type="Texture2D" uid="uid://2qjxagb8r2n4" path="res://assets/sprites/exterior.png" id="2_1rcw6"]
+[ext_resource type="PackedScene" uid="uid://c4tdbkb4umgf5" path="res://scenes/components/HealthComponent.tscn" id="3_qup3y"]
+[ext_resource type="PackedScene" uid="uid://cjy2rckh8ahct" path="res://scenes/components/HurtboxComponent.tscn" id="4_5cmqq"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fwf56"]
+atlas = ExtResource("2_1rcw6")
+region = Rect2(12, 0, 134, 128)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1rcw6"]
+size = Vector2(114, 51)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_c3ogi"]
+size = Vector2(114.5, 51)
+
+[node name="House" type="StaticBody2D" unique_id=1709155260]
+collision_mask = 0
+script = ExtResource("1_c3ogi")
+
+[node name="RoofOverlay" type="Sprite2D" parent="." unique_id=1957094265]
+z_index = 10
+position = Vector2(0, -77)
+texture = SubResource("AtlasTexture_fwf56")
+region_enabled = true
+region_rect = Rect2(0, 0, 134, 100.48)
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=334467445]
+position = Vector2(0, -63)
+texture = SubResource("AtlasTexture_fwf56")
+
+[node name="BodyCollisionShape2D" type="CollisionShape2D" parent="." unique_id=1830916010]
+position = Vector2(1, -39.5)
+shape = SubResource("RectangleShape2D_1rcw6")
+
+[node name="HealthComponent" parent="." unique_id=314093158 instance=ExtResource("3_qup3y")]
+max_hp = 200.0
+
+[node name="HurtboxComponent" parent="." unique_id=1016912757 instance=ExtResource("4_5cmqq")]
+collision_layer = 512
+collision_mask = 256
+damage_cooldown = 0.35
+
+[node name="CollisionShape2D" parent="HurtboxComponent" index="0" unique_id=1037287452]
+position = Vector2(0.75, -39.5)
+shape = SubResource("RectangleShape2D_c3ogi")
+
+[editable path="HurtboxComponent"]
