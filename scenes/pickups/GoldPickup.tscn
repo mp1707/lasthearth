@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://oogucvt7als5"]
+
+[ext_resource type="Script" uid="uid://dbg8lyntt70gt" path="res://scripts/pickups/gold_pickup.gd" id="1_3wyik"]
+[ext_resource type="Texture2D" uid="uid://ope8krbekjtv" path="res://assets/sprites/currency.png" id="2_uj32o"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3wyik"]
+atlas = ExtResource("2_uj32o")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_uj32o"]
+radius = 6.0
+
+[node name="GoldPickup" type="Area2D" unique_id=1262804427 groups=["pickup"]]
+collision_layer = 32
+collision_mask = 2
+script = ExtResource("1_3wyik")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1293877554]
+position = Vector2(0.5, -0.5)
+scale = Vector2(0.9375, 0.9375)
+texture = SubResource("AtlasTexture_3wyik")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1435045953]
+shape = SubResource("CircleShape2D_uj32o")

@@ -106,14 +106,8 @@ func die(killer: Node = null) -> void:
 	stop_movement()
 
 	var final_killer: Node = killer if killer != null else _last_damage_source
-	var gold: int = 0
 	if loot_component != null:
-		gold = loot_component.roll_gold()
-
-	var economy: Economy = _get_economy()
-	if gold > 0 and economy != null:
-		economy.add(gold, self)
-		print("Enemy dropped gold:", gold)
+		loot_component.spawn_gold_pickup(global_position, get_parent(), self)
 
 	if has_node("/root/EventBus"):
 		var bus: EventBusSingleton = get_node("/root/EventBus")
@@ -220,10 +214,3 @@ func _apply_target(target: Node2D) -> void:
 			movement_component.set_target_position(target_position)
 			return
 	movement_component.clear_target_position()
-
-func _get_economy() -> Economy:
-	if has_node("/root/EconomySingleton"):
-		return get_node("/root/EconomySingleton") as Economy
-	if has_node("/root/Economy"):
-		return get_node("/root/Economy") as Economy
-	return null

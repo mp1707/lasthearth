@@ -13,6 +13,7 @@
 [ext_resource type="Script" uid="uid://imis7if2sdw1" path="res://scripts/state_machines/hero/hurt_state.gd" id="10_2r6x1"]
 [ext_resource type="Script" uid="uid://ba6y00qffofts" path="res://scripts/state_machines/hero/dead_state.gd" id="11_dqhtd"]
 [ext_resource type="Script" uid="uid://iu8ugeuiymvt" path="res://scripts/state_machines/hero/attacking_state.gd" id="13_aiugh"]
+[ext_resource type="PackedScene" path="res://scenes/components/PickupMagnetComponent.tscn" id="14_pu8ib"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_m85iq"]
 atlas = ExtResource("5_p2ium")
@@ -204,6 +205,8 @@ script = ExtResource("1_rosrw")
 collision_layer = 8
 collision_mask = 256
 damage_cooldown = 0.35
+
+[node name="PickupMagnetComponent" parent="." instance=ExtResource("14_pu8ib")]
 
 [node name="VisualRoot" type="Node2D" parent="." unique_id=700314019]
 

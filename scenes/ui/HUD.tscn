@@ -1,0 +1,105 @@
+[gd_scene format=3 uid="uid://c76jdp861iv4"]
+
+[ext_resource type="Script" uid="uid://ddj062a7mof7e" path="res://scripts/ui/hud.gd" id="1_b7m2w"]
+
+[node name="HUD" type="CanvasLayer" unique_id=974285021]
+script = ExtResource("1_b7m2w")
+
+[node name="Root" type="Control" parent="." unique_id=2091006912]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TopLeft" type="VBoxContainer" parent="Root" unique_id=1705761071]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 168.0
+offset_bottom = 60.0
+theme_override_constants/separation = 2
+
+[node name="HeroRow" type="HBoxContainer" parent="Root/TopLeft" unique_id=1012391255]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="HeroTitle" type="Label" parent="Root/TopLeft/HeroRow" unique_id=1638260541]
+custom_minimum_size = Vector2(38, 0)
+layout_mode = 2
+text = "Hero"
+vertical_alignment = 1
+
+[node name="HeroBarCenter" type="CenterContainer" parent="Root/TopLeft/HeroRow" unique_id=1390150590]
+custom_minimum_size = Vector2(78, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="HeroHPBar" type="ProgressBar" parent="Root/TopLeft/HeroRow/HeroBarCenter" unique_id=1094388228]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(78, 6)
+layout_mode = 2
+value = 100.0
+show_percentage = false
+
+[node name="HeroHPLabel" type="Label" parent="Root/TopLeft/HeroRow" unique_id=1998194478]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(42, 0)
+layout_mode = 2
+text = "100/100"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="HouseRow" type="HBoxContainer" parent="Root/TopLeft" unique_id=1669199101]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="HouseTitle" type="Label" parent="Root/TopLeft/HouseRow" unique_id=345444509]
+custom_minimum_size = Vector2(38, 0)
+layout_mode = 2
+text = "Haus"
+vertical_alignment = 1
+
+[node name="HouseBarCenter" type="CenterContainer" parent="Root/TopLeft/HouseRow" unique_id=399026855]
+custom_minimum_size = Vector2(78, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="HouseHPBar" type="ProgressBar" parent="Root/TopLeft/HouseRow/HouseBarCenter" unique_id=1962999414]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(78, 6)
+layout_mode = 2
+max_value = 200.0
+value = 200.0
+show_percentage = false
+
+[node name="HouseHPLabel" type="Label" parent="Root/TopLeft/HouseRow" unique_id=694893218]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(42, 0)
+layout_mode = 2
+text = "200/200"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="TopRight" type="VBoxContainer" parent="Root" unique_id=710994419]
+layout_mode = 0
+offset_left = 352.0
+offset_top = 8.0
+offset_right = 472.0
+offset_bottom = 52.0
+theme_override_constants/separation = 2
+alignment = 1
+
+[node name="GoldLabel" type="Label" parent="Root/TopRight" unique_id=1727920226]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Gold 0"
+horizontal_alignment = 2
+
+[node name="NightLabel" type="Label" parent="Root/TopRight" unique_id=398471512]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Tag vor Nacht 1"
+horizontal_alignment = 2

@@ -28,7 +28,7 @@
 - [x] **Phase 10** — Erster Turm (Bogenturm)
 - [x] **Phase 11** — WaveDirector & Nacht 1
 - [x] **Phase 12** — Day/Night-State-Machine
-- [ ] **Phase 13** — HUD, Gold-Drops & Pickup
+- [x] **Phase 13** — HUD, Gold-Drops & Pickup
 - [ ] **Phase 14** — Shop (minimal: Turm + Reroll)
 - [ ] **Phase 15** — Zweiter Turm (Frost-Totem) + Upgrade-Pfad
 - [ ] **Phase 16** — Zweite Gegner-Variante (Elite-Goblin)
@@ -253,11 +253,11 @@ _Bezug: A§13._
 **Ziel:** Spieler sieht Hero-HP, House-HP, Gold, Nacht-Counter. Gold-Drops sind echt einsammelbar.
 _Bezug: A§15, G§8._
 
-- [ ] `scenes/pickups/GoldPickup.tscn` — Area2D + Sprite, Gruppe „pickup", `value: int`-Export
-- [ ] LootComponent spawnt GoldPickups aus `EnemyData.gold_drop`
-- [ ] PickupMagnetComponent des Helden zieht Pickups bei Nähe an, bei Kontakt → `Economy.add(value, self)`
-- [ ] `scenes/ui/HUD.tscn` — CanvasLayer mit Hero-HP-Bar, House-HP-Bar, Gold-Label, Night-Label
-- [ ] HUD hört auf EventBus-Signals und auf HealthComponent-Signals der zwei Entitäten
+- [x] `scenes/pickups/GoldPickup.tscn` — Area2D + Sprite, Gruppe „pickup", `value: int`-Export
+- [x] LootComponent spawnt GoldPickups aus `EnemyData.gold_drop`
+- [x] PickupMagnetComponent des Helden zieht Pickups bei Nähe an, bei Kontakt → `Economy.add(value, self)`
+- [x] `scenes/ui/HUD.tscn` — CanvasLayer mit Hero-HP-Bar, House-HP-Bar, Gold-Label, Night-Label
+- [x] HUD hört auf EventBus-Signals und auf HealthComponent-Signals der zwei Entitäten
 
 **Spielbar-Check:** Gegner töten → Gold-Münzen fallen → Held sammelt ein → HUD-Zahl steigt. HP-Bars reagieren korrekt auf Schaden.
 
