@@ -29,7 +29,7 @@
 - [x] **Phase 11** — WaveDirector & Nacht 1
 - [x] **Phase 12** — Day/Night-State-Machine
 - [x] **Phase 13** — HUD, Gold-Drops & Pickup
-- [ ] **Phase 14** — Shop (minimal: Turm + Reroll)
+- [x] **Phase 14** — Shop (minimal: Turm + Reroll)
 - [ ] **Phase 15** — Zweiter Turm (Frost-Totem) + Upgrade-Pfad
 - [ ] **Phase 16** — Zweite Gegner-Variante (Elite-Goblin)
 - [ ] **Phase 17** — Nacht 2 + Modifier-Hook
@@ -265,16 +265,17 @@ _Bezug: A§15, G§8._
 
 ## Phase 14 — Shop (minimal)
 
-**Ziel:** Am Tag Shop offen: 1 Turm-Angebot, Reroll. Kauf → Build-Ghost → Slot-Platzierung.
+**Ziel:** Am Tag Shop offen: 1 Turm-Angebot, Reroll. Shop besitzt Input; Kauf schließt Shop → Build-Ghost → Slot-Platzierung per Interaktion.
 _Bezug: A§14, G§8._
 
-- [ ] `data/shop_pools/default_pool.tres` (ShopPool) — enthält `arrow_tower` mit Gewicht 1
-- [ ] `scripts/systems/shop_service.gd` (Node in GameWorld) — `roll()`, `purchase(offer_index)`, `reroll(cost)`
-- [ ] `scenes/ui/ShopScreen.tscn` — 2 Offer-Buttons + Reroll-Button, zeigt Gold
-- [ ] Purchase → `tower_placement_started` (Event) → GameWorld aktiviert Build-Ghost am Maus/Slot-Hover → Klick auf leeren Slot → `SlotManager.place()` → Economy zieht ab
-- [ ] Reroll kostet 5 Gold, neues `ShopService.roll()`
+- [x] `data/shop_pools/default_pool.tres` (ShopPool) — enthält `arrow_tower` mit Gewicht 1
+- [x] `scripts/systems/shop_service.gd` (Node in GameWorld) — `roll()`, `purchase(offer_index)`, `reroll(cost)`
+- [x] `scenes/ui/ShopScreen.tscn` — 2 Offer-Buttons + Reroll-Button, zeigt Gold
+- [x] Purchase → Shop schließt → `tower_placement_started` (Event) → GameWorld aktiviert Build-Ghost → leeren Slot betreten + `E` → `SlotManager.place()` → Economy zieht ab
+- [x] Reroll kostet 5 Gold, neues `ShopService.roll()`
+- [x] Während Shop/Placement ist `Start Night` blockiert; Hero bewegt sich nur im Placement-Modus
 
-**Spielbar-Check:** Tag startet mit z. B. 50 Gold → Shop-Angebot zeigt Bogenturm → Kauf → Ghost folgt Maus → Klick auf Slot platziert Turm → Gold -50. Nacht startet mit Turm, der aktiv feuert.
+**Spielbar-Check:** Tag startet mit z. B. 50 Gold → Shop-Angebot zeigt Bogenturm → Kauf per `E` → Shop schließt → Ghost schwebt über Hero → leeren Slot betreten + `E` platziert Turm → Gold -50 → Nachtstart ist wieder möglich. Nacht startet mit Turm, der aktiv feuert.
 
 ---
 

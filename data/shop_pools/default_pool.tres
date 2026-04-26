@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ShopPool" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/shop_pool.gd" id="1_pool"]
+[ext_resource type="Resource" path="res://data/towers/arrow_tower.tres" id="2_arrow"]
+
+[resource]
+script = ExtResource("1_pool")
+id = &"default_pool"
+display_name = "Default Pool"
+entries = Array[Resource]([ExtResource("2_arrow")])
+weights = Array[float]([1.0])

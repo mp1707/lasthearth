@@ -169,6 +169,17 @@ func play_dead_animation() -> void:
 func get_last_attack_direction() -> Vector2:
 	return _last_attack_direction
 
+func get_facing_direction() -> Vector2:
+	match _facing:
+		&"up":
+			return Vector2.UP
+		&"down":
+			return Vector2.DOWN
+		&"left":
+			return Vector2.LEFT
+		_:
+			return Vector2.RIGHT
+
 func _update_facing_from_input() -> void:
 	var input_direction: Vector2 = movement_component.get_input_direction()
 	if input_direction.length_squared() <= 0.0001:

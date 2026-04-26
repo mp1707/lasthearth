@@ -15,6 +15,9 @@
 [ext_resource type="Script" uid="uid://btv883nm2qsed" path="res://scripts/state_machines/day_night/night_state.gd" id="13_v2s5n"]
 [ext_resource type="Script" uid="uid://bmg13uhum8o4n" path="res://scripts/state_machines/day_night/game_over_state.gd" id="14_7y25e"]
 [ext_resource type="PackedScene" path="res://scenes/ui/HUD.tscn" id="15_f0d5p"]
+[ext_resource type="Script" path="res://scripts/systems/shop_service.gd" id="16_7rx41"]
+[ext_resource type="PackedScene" path="res://scenes/ui/ShopScreen.tscn" id="17_xql35"]
+[ext_resource type="Script" path="res://scripts/systems/tower_placement_ghost.gd" id="18_lxv3w"]
 
 [node name="Node2D" type="Node2D" unique_id=1396017050]
 y_sort_enabled = true
@@ -84,6 +87,14 @@ script = ExtResource("7_pool")
 
 [node name="DebugTowerPlacer" type="Node" parent="." unique_id=331074873]
 script = ExtResource("8_debug_tower_placer")
+place_on_slot_selected = false
+
+[node name="ShopService" type="Node" parent="." unique_id=530989796]
+script = ExtResource("16_7rx41")
+slot_manager_path = NodePath("../SlotManager")
+
+[node name="TowerPlacementGhost" type="Node2D" parent="." unique_id=1460369963]
+script = ExtResource("18_lxv3w")
 
 [node name="SpawnZones" type="Node2D" parent="." unique_id=608491047]
 
@@ -114,21 +125,8 @@ offset_right = 99.0
 offset_bottom = 265.0
 text = "Start Night"
 
-[node name="ShopStub" type="Control" parent="FlowUI" unique_id=1810825486]
-layout_mode = 3
-anchors_preset = 0
-offset_left = 433.0
-offset_top = 224.0
-offset_right = 474.0
-offset_bottom = 264.0
-
-[node name="Label" type="Label" parent="FlowUI/ShopStub" unique_id=55116238]
-layout_mode = 0
-offset_left = -41.0
-offset_top = 14.0
-offset_right = 38.0
-offset_bottom = 37.0
-text = "Shop Stub"
+[node name="ShopScreen" parent="FlowUI" unique_id=1810825486 instance=ExtResource("17_xql35")]
+shop_service_path = NodePath("../../ShopService")
 
 [node name="HUD" parent="." unique_id=784952518 instance=ExtResource("15_f0d5p")]
 hero_health_path = NodePath("../Hero/HealthComponent")
@@ -137,7 +135,7 @@ house_health_path = NodePath("../House/HealthComponent")
 [node name="DayNightController" type="Node" parent="." unique_id=280253243]
 script = ExtResource("10_w0kxl")
 start_night_button_path = NodePath("../FlowUI/StartNightButton")
-shop_stub_path = NodePath("../FlowUI/ShopStub")
+shop_stub_path = NodePath("../FlowUI/ShopScreen")
 
 [node name="StateMachine" type="Node" parent="DayNightController" unique_id=972547938]
 script = ExtResource("11_b4r4x")

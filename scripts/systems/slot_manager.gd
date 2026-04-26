@@ -33,6 +33,14 @@ func get_empty_slots() -> Array[BuildSlot]:
 			empty_slots.append(slot)
 	return empty_slots
 
+func place(slot: BuildSlot, tower_data: TowerData, level: int = 1) -> Node2D:
+	if slot == null:
+		push_warning("SlotManager: Kein Slot fuer Platzierung uebergeben.")
+		return null
+	if not slots.has(slot):
+		register_slot(slot)
+	return slot.place(tower_data, level)
+
 func clear_selection() -> void:
 	selected_slot = null
 

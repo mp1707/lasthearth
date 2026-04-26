@@ -23,6 +23,9 @@ signal slot_selected(slot: Node)
 signal tower_placed(slot: Node, tower: Node)
 signal tower_sold(slot: Node, refund: int)
 signal tower_upgraded(slot: Node, new_level: int)
+signal tower_placement_started(tower_data: Resource)
+signal tower_placement_finished()
+signal tower_placement_cancelled()
 
 # Hero
 signal hero_leveled(new_level: int)

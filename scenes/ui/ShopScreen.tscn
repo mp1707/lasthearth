@@ -1,0 +1,65 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/shop_screen.gd" id="1_shop"]
+
+[node name="ShopScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 8.0
+offset_top = 72.0
+offset_right = 188.0
+offset_bottom = 176.0
+script = ExtResource("1_shop")
+
+[node name="Panel" type="PanelContainer" parent="."]
+layout_mode = 0
+offset_right = 180.0
+offset_bottom = 104.0
+
+[node name="Margin" type="MarginContainer" parent="Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = 6
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 6
+theme_override_constants/margin_bottom = 4
+
+[node name="Rows" type="VBoxContainer" parent="Panel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="TopRow" type="HBoxContainer" parent="Panel/Margin/Rows"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Panel/Margin/Rows/TopRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Shop"
+
+[node name="GoldLabel" type="Label" parent="Panel/Margin/Rows/TopRow"]
+unique_name_in_owner = true
+layout_mode = 2
+horizontal_alignment = 2
+text = "Gold 0"
+
+[node name="OfferButton1" type="Button" parent="Panel/Margin/Rows"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 22)
+layout_mode = 2
+text = "-"
+
+[node name="OfferButton2" type="Button" parent="Panel/Margin/Rows"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 22)
+layout_mode = 2
+text = "-"
+
+[node name="RerollButton" type="Button" parent="Panel/Margin/Rows"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 22)
+layout_mode = 2
+text = "Reroll 5G"
+
+[node name="StatusLabel" type="Label" parent="Panel/Margin/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Waehle ein Angebot"
