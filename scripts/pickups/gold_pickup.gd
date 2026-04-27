@@ -13,12 +13,12 @@ func collect(collector: Node) -> void:
 	if _collected:
 		return
 	if value <= 0:
-		queue_free()
+		call_deferred("queue_free")
 		return
 
 	_collected = true
-	monitoring = false
-	monitorable = false
+	set_deferred("monitoring", false)
+	set_deferred("monitorable", false)
 
 	var economy: Economy = get_node_or_null("/root/EconomySingleton") as Economy
 	if economy != null:
@@ -28,7 +28,7 @@ func collect(collector: Node) -> void:
 	if audio != null:
 		audio.play_sfx(&"gold_pickup")
 
-	queue_free()
+	call_deferred("queue_free")
 
 func _on_body_entered(body: Node2D) -> void:
 	if body == null or not body.is_in_group("hero"):

@@ -37,8 +37,8 @@ func spawn_gold_pickup(world_position: Vector2, parent: Node, source: Node = nul
 		pickup.queue_free()
 		return null
 
-	spawn_parent.add_child(pickup)
-	pickup.global_position = world_position
 	pickup.set("value", amount)
 	pickup.set_meta("loot_source", source)
+	pickup.global_position = world_position
+	spawn_parent.call_deferred("add_child", pickup)
 	return pickup

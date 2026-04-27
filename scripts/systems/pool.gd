@@ -32,8 +32,8 @@ func release(node: Node) -> void:
 	if node == null or not is_instance_valid(node):
 		return
 
-	var scene_file_path: String = node.scene_file_path
-	if scene_file_path.is_empty():
+	var pooled_scene_path: String = node.scene_file_path
+	if pooled_scene_path.is_empty():
 		node.queue_free()
 		return
 
@@ -46,7 +46,7 @@ func release(node: Node) -> void:
 		else:
 			node.reparent(self)
 
-	var bucket: Array = _inactive_by_scene.get(scene_file_path, [])
+	var bucket: Array = _inactive_by_scene.get(pooled_scene_path, [])
 	if not bucket.has(node):
 		bucket.append(node)
-	_inactive_by_scene[scene_file_path] = bucket
+	_inactive_by_scene[pooled_scene_path] = bucket
