@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="WavePattern" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/wave_pattern.gd" id="1_wave_pattern"]
+[ext_resource type="Resource" path="res://data/enemies/goblin_basic.tres" id="2_goblin"]
+
+[resource]
+script = ExtResource("1_wave_pattern")
+id = &"wave_night2_goblins_east_6"
+display_name = "6 Goblins East"
+enemy = ExtResource("2_goblin")
+count = 6
+interval_seconds = 0.45
+spawn_zone_id = &"east"

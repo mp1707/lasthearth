@@ -135,11 +135,12 @@ func _process_wave_state(state: Dictionary) -> void:
 	state["next_spawn_time"] = next_spawn_time
 
 func _spawn_enemy(wave: WavePattern) -> bool:
-	if wave.enemy == null:
+	var enemy_data: EnemyData = _enemy_data_for_wave(wave)
+	if enemy_data == null:
 		push_warning("WaveDirector: Wave '%s' hat keine EnemyData." % String(wave.id))
 		return false
-	if wave.enemy.enemy_scene == null:
-		push_warning("WaveDirector: EnemyData '%s' hat keine enemy_scene." % String(wave.enemy.id))
+	if enemy_data.enemy_scene == null:
+		push_warning("WaveDirector: EnemyData '%s' hat keine enemy_scene." % String(enemy_data.id))
 		return false
 
 	var marker: Marker2D = _spawn_zones.get(wave.spawn_zone_id, null)
@@ -150,9 +151,9 @@ func _spawn_enemy(wave: WavePattern) -> bool:
 	var enemy: Enemy = null
 	var pool: Pool = get_node_or_null(enemy_pool_path) as Pool
 	if pool != null:
-		enemy = pool.acquire(wave.enemy.enemy_scene) as Enemy
+		enemy = pool.acquire(enemy_data.enemy_scene) as Enemy
 	else:
-		enemy = wave.enemy.enemy_scene.instantiate() as Enemy
+		enemy = enemy_data.enemy_scene.instantiate() as Enemy
 
 	if enemy == null:
 		push_warning("WaveDirector: enemy_scene ist kein Enemy.")
@@ -166,8 +167,15 @@ func _spawn_enemy(wave: WavePattern) -> bool:
 			enemy.reparent(spawn_parent)
 
 	enemy.global_position = marker.global_position
-	enemy.configure(wave.enemy)
+	enemy.configure(enemy_data)
 	return true
+
+func _enemy_data_for_wave(wave: WavePattern) -> EnemyData:
+	if wave == null:
+		return null
+	if _active_plan == null or _active_plan.modifier == null:
+		return wave.enemy
+	return _active_plan.modifier.apply_to_enemy(wave.enemy)
 
 func _finish_night(outcome: StringName) -> void:
 	var night_number: int = _active_night_number

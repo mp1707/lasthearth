@@ -6,6 +6,7 @@ class_name DayNightController
 @export var start_night_button_path: NodePath
 @export var shop_stub_path: NodePath
 @export var night_plan_id_format: String = "night_%d"
+@export var final_night: int = 2
 
 @onready var state_machine: StateMachine = get_node_or_null(state_machine_path) as StateMachine
 @onready var slot_manager: SlotManager = get_node_or_null(slot_manager_path) as SlotManager
@@ -119,6 +120,9 @@ func _on_night_ended(_night_number: int, outcome: StringName) -> void:
 
 	var game_state: GameState = _game_state()
 	if game_state != null:
+		if _night_number >= final_night:
+			state_machine.transition_to(&"GAME_OVER", {"reason": &"victory"})
+			return
 		game_state.set_night(game_state.current_night + 1)
 
 	state_machine.transition_to(&"DAY")

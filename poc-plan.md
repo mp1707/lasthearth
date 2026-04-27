@@ -32,7 +32,7 @@
 - [x] **Phase 14** — Shop (minimal: Turm + Reroll)
 - [x] **Phase 15** — Zweiter Turm (Frost-Totem) + Upgrade-Pfad
 - [x] **Phase 16** — Zweite Gegner-Variante (Elite-Goblin)
-- [ ] **Phase 17** — Nacht 2 + Modifier-Hook
+- [x] **Phase 17** — Nacht 2 + Modifier-Hook
 - [ ] **Phase 18** — Game-Over / Victory
 - [ ] **Phase 19** — Polish-Pass
 
@@ -312,13 +312,13 @@ _Bezug: A§5.3, G§9._
 **Ziel:** Zweite Nacht nutzt Elite + ersten Modifier. Beweist Wiederholbarkeit.
 _Bezug: A§12, G§9._
 
-- [ ] `data/modifiers/blood_moon.tres` (NightModifierData) — +50% HP, ×2 Gold-Drop
-- [ ] `night_modifier_data.gd` bekommt `apply_to_enemy(data: EnemyData) -> EnemyData` (oder applied-per-spawn-hook)
-- [ ] `data/waves/night_2.tres` — 4 ScheduledWaves (mehr Goblins + 2 Elite-Waves), Modifier=blood_moon
-- [ ] WaveDirector wendet Modifier beim Spawn an
-- [ ] `SeasonPlan` rudimentär: nach night_ended von Nacht 1 → Nacht 2 laden; nach Nacht 2 → Victory
+- [x] `data/modifiers/blood_moon.tres` (NightModifierData) — +50% HP, ×2 Gold-Drop
+- [x] `night_modifier_data.gd` bekommt `apply_to_enemy(data: EnemyData) -> EnemyData` (oder applied-per-spawn-hook)
+- [x] `data/waves/night_2.tres` — 4 ScheduledWaves (mehr Goblins + 2 Elite-Waves), Modifier=blood_moon
+- [x] WaveDirector wendet Modifier beim Spawn an
+- [x] `SeasonPlan` rudimentär: nach night_ended von Nacht 1 → Nacht 2 laden; nach Nacht 2 → Victory
 
-**Spielbar-Check:** Zwei Nächte spielbar in Folge, Nacht 2 fühlbar härter, mehr Gold-Drop.
+**Spielbar-Check:** [x] Zwei Nächte spielbar in Folge, Nacht 2 fühlbar härter, mehr Gold-Drop.
 
 ---
 

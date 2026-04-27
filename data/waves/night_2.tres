@@ -1,30 +1,37 @@
-[gd_resource type="Resource" script_class="NightPlan" load_steps=9 format=3]
+[gd_resource type="Resource" script_class="NightPlan" load_steps=12 format=3]
 
 [ext_resource type="Script" path="res://scripts/resources/night_plan.gd" id="1_night_plan"]
 [ext_resource type="Resource" path="res://data/factions/goblins.tres" id="2_goblins"]
 [ext_resource type="Script" path="res://scripts/resources/scheduled_wave.gd" id="3_scheduled_wave"]
-[ext_resource type="Resource" path="res://data/waves/wave_north_goblins_10.tres" id="4_north"]
-[ext_resource type="Resource" path="res://data/waves/wave_east_goblins_10.tres" id="5_east"]
-[ext_resource type="Resource" path="res://data/waves/wave_west_goblins_10.tres" id="6_west"]
-
-[sub_resource type="Resource" id="ScheduledWave_north"]
-script = ExtResource("3_scheduled_wave")
-wave = ExtResource("4_north")
-start_time = 0.0
+[ext_resource type="Resource" path="res://data/waves/wave_night2_goblins_east_6.tres" id="4_east"]
+[ext_resource type="Resource" path="res://data/waves/wave_night2_goblins_west_8.tres" id="5_west"]
+[ext_resource type="Resource" path="res://data/waves/wave_elites_2.tres" id="6_elites"]
+[ext_resource type="Resource" path="res://data/modifiers/blood_moon.tres" id="7_blood_moon"]
 
 [sub_resource type="Resource" id="ScheduledWave_east"]
 script = ExtResource("3_scheduled_wave")
-wave = ExtResource("5_east")
-start_time = 2.0
+wave = ExtResource("4_east")
+start_time = 0.0
 
 [sub_resource type="Resource" id="ScheduledWave_west"]
 script = ExtResource("3_scheduled_wave")
-wave = ExtResource("6_west")
-start_time = 4.0
+wave = ExtResource("5_west")
+start_time = 3.0
+
+[sub_resource type="Resource" id="ScheduledWave_elites_1"]
+script = ExtResource("3_scheduled_wave")
+wave = ExtResource("6_elites")
+start_time = 7.0
+
+[sub_resource type="Resource" id="ScheduledWave_elites_2"]
+script = ExtResource("3_scheduled_wave")
+wave = ExtResource("6_elites")
+start_time = 12.0
 
 [resource]
 script = ExtResource("1_night_plan")
 id = &"night_2"
 night_number = 2
 primary_faction = ExtResource("2_goblins")
-waves = Array[ExtResource("3_scheduled_wave")]([SubResource("ScheduledWave_north"), SubResource("ScheduledWave_east"), SubResource("ScheduledWave_west")])
+modifier = ExtResource("7_blood_moon")
+waves = Array[ExtResource("3_scheduled_wave")]([SubResource("ScheduledWave_east"), SubResource("ScheduledWave_west"), SubResource("ScheduledWave_elites_1"), SubResource("ScheduledWave_elites_2")])

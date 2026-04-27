@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="NightModifierData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/night_modifier_data.gd" id="1_modifier"]
+
+[resource]
+script = ExtResource("1_modifier")
+id = &"blood_moon"
+display_name = "Blood Moon"
+description = "+50% HP, double gold drops."
+hp_multiplier = 1.5
+gold_multiplier = 2.0

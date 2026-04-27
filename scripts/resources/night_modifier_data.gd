@@ -8,5 +8,16 @@ class_name NightModifierData
 @export var gold_multiplier: float = 1.0
 
 func apply_to_enemy(data: EnemyData) -> EnemyData:
-	# Hook für Phase 17. Gibt aktuell unverändert zurück.
-	return data
+	if data == null:
+		return null
+
+	var modified: EnemyData = data.duplicate(false) as EnemyData
+	if modified == null:
+		return data
+
+	modified.max_hp = data.max_hp * hp_multiplier
+	modified.gold_drop = Vector2i(
+		roundi(float(data.gold_drop.x) * gold_multiplier),
+		roundi(float(data.gold_drop.y) * gold_multiplier)
+	)
+	return modified
