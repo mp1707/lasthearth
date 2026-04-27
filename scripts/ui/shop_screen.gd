@@ -5,6 +5,7 @@ class_name ShopScreen
 
 @onready var offer_buttons: Array[Button] = [%OfferButton1, %OfferButton2]
 @onready var reroll_button: Button = %RerollButton
+@onready var close_button: Button = %CloseButton
 @onready var gold_label: Label = %GoldLabel
 @onready var status_label: Label = %StatusLabel
 
@@ -17,6 +18,7 @@ func _ready() -> void:
 		var button: Button = offer_buttons[i]
 		button.pressed.connect(_on_offer_pressed.bind(i))
 	reroll_button.pressed.connect(_on_reroll_pressed)
+	close_button.pressed.connect(_on_close_pressed)
 	visibility_changed.connect(_on_visibility_changed)
 
 	_connect_service()
@@ -59,7 +61,7 @@ func _connect_economy() -> void:
 	if bus != null:
 		bus.gold_changed.connect(_on_gold_changed)
 
-func _on_offers_changed(offers: Array[TowerData]) -> void:
+func _on_offers_changed(offers: Array[Resource]) -> void:
 	_set_offer_buttons(offers)
 	if _shop_service != null and _shop_service.get("pending_tower") == null:
 		status_label.text = "Waehle ein Angebot"
@@ -83,6 +85,11 @@ func _on_reroll_pressed() -> void:
 		return
 	_shop_service.call("reroll")
 
+func _on_close_pressed() -> void:
+	if _shop_service == null:
+		return
+	_shop_service.call("close_shop")
+
 func _on_visibility_changed() -> void:
 	if visible:
 		_focus_selected_button()
@@ -97,7 +104,7 @@ func _refresh_gold() -> void:
 		return
 	_on_gold_changed(economy.gold)
 
-func _set_offer_buttons(offers: Array[TowerData]) -> void:
+func _set_offer_buttons(offers: Array[Resource]) -> void:
 	for i: int in range(offer_buttons.size()):
 		var button: Button = offer_buttons[i]
 		if i >= offers.size():
@@ -105,8 +112,10 @@ func _set_offer_buttons(offers: Array[TowerData]) -> void:
 			button.disabled = true
 			continue
 
-		var tower_data: TowerData = offers[i]
-		button.text = "%s  %dG" % [tower_data.display_name, tower_data.cost]
+		var offer: Resource = offers[i]
+		var display_name: String = String(_shop_service.call("get_offer_display_name", offer))
+		var cost: int = int(_shop_service.call("get_offer_cost", offer))
+		button.text = "%s  %dG" % [display_name, cost]
 		button.disabled = false
 
 	if _shop_service != null:
@@ -136,8 +145,10 @@ func _activate_selected_button() -> void:
 
 	if _selected_index < offer_buttons.size():
 		_on_offer_pressed(_selected_index)
-	else:
+	elif _selected_index == offer_buttons.size():
 		_on_reroll_pressed()
+	else:
+		_on_close_pressed()
 
 func _focus_selected_button() -> void:
 	var buttons: Array[Button] = _buttons()
@@ -155,4 +166,5 @@ func _buttons() -> Array[Button]:
 	var buttons: Array[Button] = []
 	buttons.append_array(offer_buttons)
 	buttons.append(reroll_button)
+	buttons.append(close_button)
 	return buttons

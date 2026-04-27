@@ -18,6 +18,7 @@
 [ext_resource type="Script" path="res://scripts/systems/shop_service.gd" id="16_7rx41"]
 [ext_resource type="PackedScene" path="res://scenes/ui/ShopScreen.tscn" id="17_xql35"]
 [ext_resource type="Script" path="res://scripts/systems/tower_placement_ghost.gd" id="18_lxv3w"]
+[ext_resource type="Script" path="res://scripts/systems/upgrade_service.gd" id="19_upgrade_service"]
 
 [node name="Node2D" type="Node2D" unique_id=1396017050]
 y_sort_enabled = true
@@ -91,6 +92,10 @@ place_on_slot_selected = false
 
 [node name="ShopService" type="Node" parent="." unique_id=530989796]
 script = ExtResource("16_7rx41")
+slot_manager_path = NodePath("../SlotManager")
+
+[node name="UpgradeService" type="Node" parent="." unique_id=340893184]
+script = ExtResource("19_upgrade_service")
 slot_manager_path = NodePath("../SlotManager")
 
 [node name="TowerPlacementGhost" type="Node2D" parent="." unique_id=1460369963]

@@ -62,6 +62,7 @@ func configure(data: EnemyData, target: Node2D = null) -> void:
 	if movement_component != null:
 		movement_component.speed = data.move_speed
 		movement_component.movement_strategy = data.movement
+		movement_component.clear_speed_modifiers()
 		movement_component.set_enabled(true)
 		if target != null:
 			movement_component.set_target(target)
@@ -97,6 +98,7 @@ func stop_movement() -> void:
 	velocity = Vector2.ZERO
 	move_and_slide()
 	if movement_component != null:
+		movement_component.clear_speed_modifiers()
 		movement_component.set_enabled(false)
 
 func die(killer: Node = null) -> void:
@@ -121,6 +123,15 @@ func die(killer: Node = null) -> void:
 
 func is_dead() -> bool:
 	return _is_dead
+
+func get_contact_damage() -> float:
+	if _is_dead:
+		return 0.0
+	if enemy_data != null:
+		return enemy_data.contact_damage
+	if hitbox_component != null:
+		return hitbox_component.damage
+	return 0.0
 
 func set_pool_managed(value: bool) -> void:
 	_pool_managed = value

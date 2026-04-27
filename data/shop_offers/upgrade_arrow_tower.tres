@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="TowerUpgradeOfferData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/tower_upgrade_offer_data.gd" id="1_offer"]
+
+[resource]
+script = ExtResource("1_offer")
+id = &"upgrade_arrow_tower"
+display_name = "Bogenturm Upgrade"
+target_tower_id = &"arrow_tower"
+fallback_cost = 5

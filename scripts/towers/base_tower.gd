@@ -8,9 +8,11 @@ class_name BaseTower
 
 @onready var range_area: Area2D = get_node_or_null("RangeArea") as Area2D
 @onready var range_shape: CollisionShape2D = get_node_or_null("RangeArea/CollisionShape2D") as CollisionShape2D
+@onready var sprite: Sprite2D = get_node_or_null("Sprite2D") as Sprite2D
 @onready var targeting_component: TowerTargetingComponent = get_node_or_null("TargetingComponent") as TowerTargetingComponent
 @onready var weapon_component: TowerWeaponComponent = get_node_or_null("WeaponComponent") as TowerWeaponComponent
 @onready var upgrade_component: UpgradeComponent = get_node_or_null("UpgradeComponent") as UpgradeComponent
+@onready var slow_field_component: Node = get_node_or_null("SlowFieldComponent")
 
 func _ready() -> void:
 	add_to_group("tower")
@@ -26,12 +28,16 @@ func configure(data: TowerData, start_level: int = 1) -> void:
 		return
 
 	_apply_range(level_data.tower_range)
+	_apply_sprite(level_data.sprite_texture)
 
 	if targeting_component != null and targeting_component.targeting_strategy == null:
 		targeting_component.targeting_strategy = TargetClosest.new()
 
 	if weapon_component != null:
 		weapon_component.configure(level_data, projectile_behavior)
+
+	if slow_field_component != null:
+		slow_field_component.configure(level_data)
 
 	if upgrade_component != null:
 		upgrade_component.set_level(level)
@@ -64,6 +70,11 @@ func _apply_range(tower_range: float) -> void:
 		range_shape.shape = circle
 	circle.radius = tower_range
 	queue_redraw()
+
+func _apply_sprite(texture: Texture2D) -> void:
+	if sprite == null or texture == null:
+		return
+	sprite.texture = texture
 
 func _draw() -> void:
 	if not debug_draw_range or range_shape == null:

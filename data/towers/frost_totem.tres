@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="TowerData" format=3 uid="uid://cxiedeldwjeod"]
+
+[ext_resource type="Script" uid="uid://dxeegdgwpi61q" path="res://scripts/resources/tower_data.gd" id="1_tower_data"]
+[ext_resource type="Texture2D" uid="uid://dxo8ujf4k8yla" path="res://assets/sprites/frostTower1.png" id="2_35ts5"]
+[ext_resource type="PackedScene" path="res://scenes/towers/BaseTower.tscn" id="2_tower_scene"]
+[ext_resource type="Texture2D" uid="uid://c0dffgoi56r0a" path="res://assets/sprites/frostTower2.png" id="3_edr0q"]
+[ext_resource type="Script" uid="uid://d7ngqvcg0b43" path="res://scripts/resources/tower_level_data.gd" id="3_level_data"]
+
+[sub_resource type="Resource" id="TowerLevelData_level_1"]
+script = ExtResource("3_level_data")
+tower_range = 145.0
+sprite_texture = ExtResource("2_35ts5")
+upgrade_cost = 5
+speed_multiplier = 0.65
+
+[sub_resource type="Resource" id="TowerLevelData_level_2"]
+script = ExtResource("3_level_data")
+level = 2
+tower_range = 170.0
+sprite_texture = ExtResource("3_edr0q")
+speed_multiplier = 0.5
+
+[resource]
+script = ExtResource("1_tower_data")
+id = &"frost_totem"
+display_name = "Frost-Totem"
+category = 1
+tower_scene = ExtResource("2_tower_scene")
+cost = 8
+levels = Array[ExtResource("3_level_data")]([SubResource("TowerLevelData_level_1"), SubResource("TowerLevelData_level_2")])

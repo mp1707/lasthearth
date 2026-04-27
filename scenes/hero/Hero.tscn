@@ -203,8 +203,11 @@ script = ExtResource("1_rosrw")
 
 [node name="HurtboxComponent" parent="." unique_id=1016912757 instance=ExtResource("4_m85iq")]
 collision_layer = 8
-collision_mask = 256
+collision_mask = 260
 damage_cooldown = 0.35
+receive_area_damage = false
+receive_body_contact_damage = true
+body_contact_padding = -8.0
 
 [node name="PickupMagnetComponent" parent="." instance=ExtResource("14_pu8ib")]
 

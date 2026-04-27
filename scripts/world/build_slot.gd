@@ -100,7 +100,12 @@ func upgrade() -> void:
 		push_warning("BuildSlot '%s' kann nicht ohne Turm upgraden." % _debug_name())
 		return
 
-	current_level += 1
+	if current_tower != null and current_tower.has_method("upgrade"):
+		current_tower.call("upgrade")
+		current_level = int(current_tower.get("level"))
+	else:
+		current_level += 1
+
 	if has_node("/root/EventBus"):
 		var bus: EventBusSingleton = get_node("/root/EventBus")
 		bus.tower_upgraded.emit(self, current_level)

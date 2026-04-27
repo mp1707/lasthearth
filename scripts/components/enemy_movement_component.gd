@@ -9,6 +9,7 @@ class_name EnemyMovementComponent
 var _target: Node2D
 var _has_target_position: bool = false
 var _target_position: Vector2 = Vector2.ZERO
+var _speed_modifiers: Dictionary[int, float] = {}
 
 func _ready() -> void:
 	if not target_path.is_empty():
@@ -31,6 +32,19 @@ func clear_target_position() -> void:
 func set_enabled(value: bool) -> void:
 	enabled = value
 
+func set_speed_modifier(source: Object, multiplier: float) -> void:
+	if source == null:
+		return
+	_speed_modifiers[source.get_instance_id()] = clampf(multiplier, 0.05, 1.0)
+
+func remove_speed_modifier(source: Object) -> void:
+	if source == null:
+		return
+	_speed_modifiers.erase(source.get_instance_id())
+
+func clear_speed_modifiers() -> void:
+	_speed_modifiers.clear()
+
 func apply_movement(body: CharacterBody2D) -> void:
 	if body == null:
 		return
@@ -40,10 +54,17 @@ func apply_movement(body: CharacterBody2D) -> void:
 		return
 
 	var next_velocity: Variant = Vector2.ZERO
+	var effective_speed: float = speed * _combined_speed_multiplier()
 	if _has_target_position and movement_strategy.has_method("get_velocity_to_position"):
-		next_velocity = movement_strategy.call("get_velocity_to_position", body, _target_position, speed)
+		next_velocity = movement_strategy.call("get_velocity_to_position", body, _target_position, effective_speed)
 	elif _target != null and movement_strategy.has_method("get_velocity"):
-		next_velocity = movement_strategy.call("get_velocity", body, _target, speed)
+		next_velocity = movement_strategy.call("get_velocity", body, _target, effective_speed)
 
 	body.velocity = next_velocity if typeof(next_velocity) == TYPE_VECTOR2 else Vector2.ZERO
 	body.move_and_slide()
+
+func _combined_speed_multiplier() -> float:
+	var combined: float = 1.0
+	for multiplier: float in _speed_modifiers.values():
+		combined *= multiplier
+	return clampf(combined, 0.05, 1.0)

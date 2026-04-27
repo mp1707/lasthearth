@@ -1,7 +1,7 @@
 extends Node
 class_name ShopService
 
-signal offers_changed(offers: Array[TowerData])
+signal offers_changed(offers: Array[Resource])
 signal placement_started(tower_data: TowerData)
 signal placement_finished()
 signal purchase_failed(reason: String)
@@ -14,18 +14,21 @@ enum DayMode {
 
 @export var shop_pool_id: StringName = &"default_pool"
 @export var offer_count: int = 2
-@export var reroll_cost: int = 5
+@export var reroll_cost: int = 1
 @export var slot_manager_path: NodePath = ^"../SlotManager"
+@export var upgrade_service_path: NodePath = ^"../UpgradeService"
 @export var hero_path: NodePath = ^"../Hero"
 @export var shop_screen_path: NodePath = ^"../FlowUI/ShopScreen"
 @export var start_night_button_path: NodePath = ^"../FlowUI/StartNightButton"
-@export var starting_gold: int = 50
+@export var starting_gold: int = 30
+@export var night_plan_id_format: String = "night_%d"
 
-var offers: Array[TowerData] = []
+var offers: Array[Resource] = []
 var pending_tower: TowerData
 var day_mode: DayMode = DayMode.FREE
 
 @onready var slot_manager: SlotManager = get_node_or_null(slot_manager_path) as SlotManager
+@onready var upgrade_service: Node = get_node_or_null(upgrade_service_path)
 @onready var hero: Hero = get_node_or_null(hero_path) as Hero
 @onready var shop_screen: CanvasItem = get_node_or_null(shop_screen_path) as CanvasItem
 @onready var start_night_button: Button = get_node_or_null(start_night_button_path) as Button
@@ -52,9 +55,9 @@ func roll() -> void:
 		return
 
 	for i: int in range(maxi(0, offer_count)):
-		var tower_data: TowerData = _pick_tower(pool)
-		if tower_data != null:
-			offers.append(tower_data)
+		var offer: Resource = _pick_offer(pool)
+		if offer != null:
+			offers.append(offer)
 
 	offers_changed.emit(offers)
 
@@ -63,7 +66,15 @@ func purchase(offer_index: int) -> bool:
 		purchase_failed.emit("Ungueltiges Angebot.")
 		return false
 
-	var tower_data: TowerData = offers[offer_index]
+	var offer: Resource = offers[offer_index]
+	if _is_upgrade_offer(offer):
+		return _purchase_tower_upgrade(offer)
+
+	var tower_data: TowerData = offer as TowerData
+	if tower_data == null:
+		purchase_failed.emit("Unbekanntes Angebot.")
+		return false
+
 	var economy: Economy = _economy()
 	if economy == null:
 		purchase_failed.emit("Economy fehlt.")
@@ -108,6 +119,15 @@ func cancel_placement() -> void:
 	var bus: EventBusSingleton = get_node_or_null("/root/EventBus") as EventBusSingleton
 	if bus != null:
 		bus.tower_placement_cancelled.emit()
+
+func close_shop() -> void:
+	pending_tower = null
+	_set_day_mode(DayMode.FREE)
+	placement_finished.emit()
+
+	var bus: EventBusSingleton = get_node_or_null("/root/EventBus") as EventBusSingleton
+	if bus != null:
+		bus.shop_closed.emit()
 
 func _on_day_started(_night_number: int) -> void:
 	_resolve_references()
@@ -162,10 +182,11 @@ func _get_shop_pool() -> ShopPool:
 		return null
 	return registry.get_by_id(shop_pool_id) as ShopPool
 
-func _pick_tower(pool: ShopPool) -> TowerData:
+func _pick_offer(pool: ShopPool) -> Resource:
 	var total_weight: float = 0.0
 	for i: int in range(pool.entries.size()):
-		if pool.entries[i] as TowerData == null:
+		var entry: Resource = pool.entries[i]
+		if not _is_entry_available(entry):
 			continue
 		total_weight += _entry_weight(pool, i)
 
@@ -175,14 +196,75 @@ func _pick_tower(pool: ShopPool) -> TowerData:
 	var roll_value: float = randf() * total_weight
 	var cursor: float = 0.0
 	for i: int in range(pool.entries.size()):
-		var tower_data: TowerData = pool.entries[i] as TowerData
-		if tower_data == null:
+		var entry: Resource = pool.entries[i]
+		if not _is_entry_available(entry):
 			continue
 		cursor += _entry_weight(pool, i)
 		if roll_value <= cursor:
-			return tower_data
+			return entry
 
 	return null
+
+func _is_entry_available(entry: Resource) -> bool:
+	if entry == null:
+		return false
+	if entry is TowerData:
+		return true
+
+	if not _is_upgrade_offer(entry):
+		return false
+
+	_resolve_references()
+	if upgrade_service == null:
+		return false
+	return bool(upgrade_service.call("can_upgrade_tower_type", StringName(entry.get("target_tower_id"))))
+
+func _purchase_tower_upgrade(upgrade_offer: Resource) -> bool:
+	_resolve_references()
+	if upgrade_service == null:
+		purchase_failed.emit("UpgradeService fehlt.")
+		return false
+
+	var target_tower_id: StringName = StringName(upgrade_offer.get("target_tower_id"))
+	var fallback_cost: int = int(upgrade_offer.get("fallback_cost"))
+	var success: bool = bool(upgrade_service.call("upgrade_tower_type", target_tower_id, fallback_cost))
+	if not success:
+		purchase_failed.emit("Upgrade nicht moeglich.")
+		return false
+
+	roll()
+	return true
+
+func get_offer_display_name(offer: Resource) -> String:
+	var tower_data: TowerData = offer as TowerData
+	if tower_data != null:
+		return tower_data.display_name
+
+	if _is_upgrade_offer(offer):
+		return String(offer.get("display_name"))
+
+	return "-"
+
+func get_offer_cost(offer: Resource) -> int:
+	var tower_data: TowerData = offer as TowerData
+	if tower_data != null:
+		return tower_data.cost
+
+	if _is_upgrade_offer(offer):
+		_resolve_references()
+		var target_tower_id: StringName = StringName(offer.get("target_tower_id"))
+		var fallback_cost: int = int(offer.get("fallback_cost"))
+		if upgrade_service != null:
+			return int(upgrade_service.call("get_upgrade_cost_for_tower_type", target_tower_id, fallback_cost))
+		return fallback_cost
+
+	return 0
+
+func _is_upgrade_offer(offer: Resource) -> bool:
+	if offer == null:
+		return false
+	var target_tower_id: Variant = offer.get("target_tower_id")
+	return target_tower_id != null and StringName(target_tower_id) != StringName()
 
 func _entry_weight(pool: ShopPool, index: int) -> float:
 	if index >= 0 and index < pool.weights.size():
@@ -216,10 +298,20 @@ func _set_day_mode(new_mode: DayMode) -> void:
 		hero.set_controls_enabled(day_mode != DayMode.SHOP)
 
 	if start_night_button != null:
-		start_night_button.disabled = day_mode != DayMode.FREE
+		start_night_button.disabled = day_mode != DayMode.FREE or not _has_current_night_plan()
 
 func _resolve_references() -> void:
 	slot_manager = get_node_or_null(slot_manager_path) as SlotManager
+	upgrade_service = get_node_or_null(upgrade_service_path)
 	hero = get_node_or_null(hero_path) as Hero
 	shop_screen = get_node_or_null(shop_screen_path) as CanvasItem
 	start_night_button = get_node_or_null(start_night_button_path) as Button
+
+func _has_current_night_plan() -> bool:
+	var registry: DataRegistry = get_node_or_null("/root/DataRegistrySingleton") as DataRegistry
+	var game_state: GameState = get_node_or_null("/root/GameStateSingleton") as GameState
+	if registry == null or game_state == null:
+		return false
+
+	var plan_id: StringName = StringName(night_plan_id_format % game_state.current_night)
+	return registry.get_by_id(plan_id) is NightPlan

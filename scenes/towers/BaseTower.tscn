@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3]
+[gd_scene load_steps=12 format=3]
 
 [ext_resource type="Script" path="res://scripts/towers/base_tower.gd" id="1_tower"]
 [ext_resource type="Script" path="res://scripts/components/tower_targeting_component.gd" id="2_targeting"]
@@ -6,6 +6,7 @@
 [ext_resource type="Script" path="res://scripts/components/upgrade_component.gd" id="4_upgrade"]
 [ext_resource type="Script" path="res://scripts/resources/linear.gd" id="5_linear"]
 [ext_resource type="Texture2D" path="res://assets/sprites/exterior.png" id="6_texture"]
+[ext_resource type="Script" path="res://scripts/components/slow_field_component.gd" id="7_slow"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_range"]
 radius = 160.0
@@ -52,3 +53,6 @@ script = ExtResource("3_weapon")
 
 [node name="UpgradeComponent" type="Node" parent="."]
 script = ExtResource("4_upgrade")
+
+[node name="SlowFieldComponent" type="Node" parent="."]
+script = ExtResource("7_slow")

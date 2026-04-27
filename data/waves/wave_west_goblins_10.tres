@@ -6,8 +6,8 @@
 [resource]
 script = ExtResource("1_wave_pattern")
 id = &"wave_west_goblins_10"
-display_name = "10 Goblins West"
+display_name = "2 Goblins West"
 enemy = ExtResource("2_goblin")
-count = 10
+count = 2
 interval_seconds = 0.5
 spawn_zone_id = &"west"

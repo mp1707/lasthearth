@@ -102,6 +102,11 @@ func _on_start_night_pressed() -> void:
 	if state_machine == null:
 		push_warning("DayNightController: StateMachine fehlt.")
 		return
+	if not _has_night_plan(_current_night()):
+		push_warning("DayNightController: Keine NightPlan-Resource fuer Nacht %d." % _current_night())
+		if start_night_button != null:
+			start_night_button.disabled = true
+		return
 	state_machine.transition_to(&"NIGHT")
 
 func _on_night_ended(_night_number: int, outcome: StringName) -> void:

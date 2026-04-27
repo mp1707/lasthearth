@@ -30,7 +30,7 @@
 - [x] **Phase 12** — Day/Night-State-Machine
 - [x] **Phase 13** — HUD, Gold-Drops & Pickup
 - [x] **Phase 14** — Shop (minimal: Turm + Reroll)
-- [ ] **Phase 15** — Zweiter Turm (Frost-Totem) + Upgrade-Pfad
+- [x] **Phase 15** — Zweiter Turm (Frost-Totem) + Upgrade-Pfad
 - [ ] **Phase 16** — Zweite Gegner-Variante (Elite-Goblin)
 - [ ] **Phase 17** — Nacht 2 + Modifier-Hook
 - [ ] **Phase 18** — Game-Over / Victory
@@ -222,7 +222,7 @@ _Bezug: A§10._
 **Ziel:** Strukturierter Gegner-Spawn via NightPlan, nicht mehr Debug-Spawn.
 _Bezug: A§12, G§3, G§9._
 
-- [x] `data/waves/wave_north_goblins_10.tres` (WavePattern) — 10 Goblins aus Nord-Spawnzone, 0.5s Intervall
+- [x] `data/waves/wave_north_goblins_10.tres` (WavePattern) — aktuell 2 Goblins aus Nord-Spawnzone, 0.5s Intervall
 - [x] `data/waves/night_1.tres` (NightPlan) — Fraktion=goblins, 3 ScheduledWaves (N, O, W), kein Boss, kein Modifier
 - [x] 4 Spawn-Zone-Marker in GameWorld (N/O/S/W)
 - [x] `scripts/systems/wave_director.gd` (Node in GameWorld) — lauscht auf `night_started`, arbeitet `waves` ab, emittiert `night_ended` wenn alle Gegner weg
@@ -284,11 +284,11 @@ _Bezug: A§14, G§8._
 **Ziel:** Zweiter Turm-Typ beweist, dass die Architektur ohne Code-Änderungen skaliert. Upgrade-Logik zentralisiert.
 _Bezug: A§10, A§11, G§7._
 
-- [ ] `data/towers/frost_totem.tres` — CC-Turm, kein Damage, RangeArea slowt Enemies (neue Component `AuraComponent` oder `SlowField`)
-- [ ] `AuraComponent`: Enemy-Movement-Modifier on-enter / on-exit
-- [ ] Arrow-Tower Level 2 in `arrow_tower.tres` definieren (mehr Damage, mehr Range)
-- [ ] `scripts/systems/upgrade_service.gd` (Node in GameWorld) — `upgrade_tower(slot)` ist _der einzige_ Weg Upgrades anzuwenden
-- [ ] Shop-Pool erweitert: Bogenturm, Frost-Totem, „Upgrade Bogenturm"-Option (nur wenn mindestens einer gebaut)
+- [x] `data/towers/frost_totem.tres` — CC-Turm, kein Damage, RangeArea slowt Enemies (neue Component `AuraComponent` oder `SlowField`)
+- [x] `AuraComponent`: Enemy-Movement-Modifier on-enter / on-exit
+- [x] Arrow-Tower Level 2 in `arrow_tower.tres` definieren (mehr Damage, mehr Range)
+- [x] `scripts/systems/upgrade_service.gd` (Node in GameWorld) — `upgrade_tower(slot)` ist _der einzige_ Weg Upgrades anzuwenden
+- [x] Shop-Pool erweitert: Bogenturm, Frost-Totem, „Upgrade Bogenturm"-Option (nur wenn mindestens einer gebaut)
 
 **Spielbar-Check:** Frost-Totem gebaut → Gegner in Radius sichtbar langsamer (Speed-Multiplier). Bogenturm-Upgrade via Shop → Turm-Sprite/Stats ändern sich.
 
