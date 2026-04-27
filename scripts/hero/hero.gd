@@ -6,6 +6,7 @@ class_name Hero
 @onready var health_component: HealthComponent = get_node("HealthComponent")
 @onready var state_machine: StateMachine = get_node_or_null("StateMachine")
 @onready var weapon_holder: WeaponHolder = get_node("VisualRoot/WeaponHolder")
+@onready var camera_2d: Camera2D = get_node_or_null("Camera2D") as Camera2D
 @onready var _animated_sprite: AnimatedSprite2D = _resolve_animated_sprite()
 
 const START_WEAPON_ID: StringName = &"sword_basic"
@@ -13,6 +14,8 @@ const START_WEAPON_ID: StringName = &"sword_basic"
 @export var aim_with_mouse: bool = false
 @export var hero_animated_sprite_path: NodePath = NodePath("VisualRoot/AnimatedSprite2D")
 @export var mirror_walk_vertical_dirs_each_loop_horizontally: bool = true
+@export_range(0.0, 1.0, 0.01) var night_zoom_out_ratio: float = 0.3
+@export var night_zoom_transition_duration: float = 0.75
 
 var _attack_locked: bool = false
 var _facing: StringName = &"down"
@@ -22,11 +25,17 @@ var _warned_missing_animations: Dictionary = {}
 var _walk_cycle_flip_h: bool = false
 var _last_walk_frame: int = -1
 var _last_walk_animation: StringName = StringName()
+var _day_camera_zoom: Vector2 = Vector2.ONE
+var _camera_zoom_tween: Tween
 
 func _ready() -> void:
 	movement_component.i_frames_started.connect(_on_i_frames_started)
 	movement_component.i_frames_ended.connect(_on_i_frames_ended)
 	health_component.died.connect(_on_died)
+	if camera_2d != null:
+		camera_2d.make_current()
+		_day_camera_zoom = camera_2d.zoom
+		_connect_day_night_camera_zoom()
 	weapon_holder.setup(self)
 	_try_equip_start_weapon()
 	play_idle_animation()
@@ -107,6 +116,34 @@ func _on_died(_source: Node) -> void:
 	if has_node("/root/EventBus"):
 		var bus: EventBusSingleton = get_node("/root/EventBus")
 		bus.hero_died.emit()
+
+func _connect_day_night_camera_zoom() -> void:
+	var bus: EventBusSingleton = get_node_or_null("/root/EventBus") as EventBusSingleton
+	if bus == null:
+		return
+	if not bus.night_started.is_connected(_on_night_started):
+		bus.night_started.connect(_on_night_started)
+	if not bus.day_started.is_connected(_on_day_started):
+		bus.day_started.connect(_on_day_started)
+
+func _on_night_started(_night_number: int, _plan: Resource) -> void:
+	var divisor: float = 1.0 + night_zoom_out_ratio
+	_tween_camera_zoom(_day_camera_zoom / divisor)
+
+func _on_day_started(_night_number: int) -> void:
+	_tween_camera_zoom(_day_camera_zoom)
+
+func _tween_camera_zoom(target_zoom: Vector2) -> void:
+	if camera_2d == null:
+		return
+
+	if _camera_zoom_tween != null:
+		_camera_zoom_tween.kill()
+
+	_camera_zoom_tween = create_tween()
+	_camera_zoom_tween.set_trans(Tween.TRANS_SINE)
+	_camera_zoom_tween.set_ease(Tween.EASE_IN_OUT)
+	_camera_zoom_tween.tween_property(camera_2d, "zoom", target_zoom, night_zoom_transition_duration)
 
 func _get_attack_direction() -> Vector2:
 	var move_direction: Vector2 = movement_component.get_last_move_direction()

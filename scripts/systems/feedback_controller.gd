@@ -8,6 +8,7 @@ class_name FeedbackController
 @export var screenshake_duration: float = 0.12
 @export var screenshake_strength: float = 4.0
 @export var opening_fade_duration: float = 1.2
+@export var feedback_font_size: int = 8
 
 var _freeze_active: bool = false
 var _shake_time_left: float = 0.0
@@ -61,6 +62,7 @@ func _spawn_floating_text(world_position: Vector2, text: String, color: Color) -
 	label.modulate = color
 	label.position = screen_position
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	label.add_theme_font_size_override("font_size", feedback_font_size)
 	_damage_numbers.add_child(label)
 
 	var tween: Tween = create_tween()
@@ -101,6 +103,7 @@ func _update_screenshake(delta: float) -> void:
 
 func _play_opening_fade() -> void:
 	_quote_label.text = "It's getting dark. They are coming. It's dangerous to go alone - take this."
+	_quote_label.add_theme_font_size_override("font_size", feedback_font_size)
 	_fade_overlay.visible = true
 	_fade_overlay.modulate = Color.WHITE
 	var tween: Tween = create_tween()

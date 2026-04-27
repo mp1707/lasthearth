@@ -200,6 +200,10 @@ script = ExtResource("1_rosrw")
 [node name="MovementComponent" parent="." unique_id=125346406 instance=ExtResource("4_mas4d")]
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=934594395]
+limit_left = 0
+limit_top = 0
+limit_right = 1920
+limit_bottom = 1088
 
 [node name="HurtboxComponent" parent="." unique_id=1016912757 instance=ExtResource("4_m85iq")]
 collision_layer = 8

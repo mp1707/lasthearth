@@ -9,6 +9,8 @@ signal released(enemy: Enemy)
 @export var fallback_target_group: StringName = &"hero"
 @export var fallback_target_groups: Array[StringName] = [&"hero", &"house"]
 @export var retarget_interval: float = 0.25
+@export var hit_flash_duration: float = 0.08
+@export var hit_flash_color: Color = Color(1.0, 1.0, 1.0, 1.0)
 
 @onready var health_component: HealthComponent = get_node_or_null("HealthComponent") as HealthComponent
 @onready var hitbox_component: HitboxComponent = get_node_or_null("HitboxComponent") as HitboxComponent
@@ -25,12 +27,15 @@ var _pool_managed: bool = false
 var _default_collision_layer: int = 0
 var _default_collision_mask: int = 0
 var _default_sprite_texture: Texture2D
+var _default_sprite_modulate: Color = Color.WHITE
+var _hit_flash_tween: Tween
 
 func _ready() -> void:
 	_default_collision_layer = collision_layer
 	_default_collision_mask = collision_mask
 	if sprite_2d != null:
 		_default_sprite_texture = sprite_2d.texture
+		_default_sprite_modulate = sprite_2d.modulate
 	add_to_group("enemy")
 
 	if health_component != null:
@@ -79,6 +84,7 @@ func configure(data: EnemyData, target: Node2D = null) -> void:
 	if sprite_2d != null:
 		sprite_2d.texture = data.sprite_texture if data.sprite_texture != null else _default_sprite_texture
 		sprite_2d.scale = data.sprite_scale
+		sprite_2d.modulate = _default_sprite_modulate
 
 	if state_machine != null and state_machine.has_state(&"SEEKING"):
 		state_machine.transition_to(&"SEEKING")
@@ -157,6 +163,11 @@ func reset_for_pool() -> void:
 	process_mode = Node.PROCESS_MODE_DISABLED
 	remove_from_group("enemy")
 	_set_collision_active(false)
+	if _hit_flash_tween != null:
+		_hit_flash_tween.kill()
+		_hit_flash_tween = null
+	if sprite_2d != null:
+		sprite_2d.modulate = _default_sprite_modulate
 	if movement_component != null:
 		movement_component.set_enabled(false)
 
@@ -183,6 +194,7 @@ func _set_collision_active(active: bool) -> void:
 
 func _on_damage_received(_amount: float, source: Node) -> void:
 	_last_damage_source = source
+	_play_hit_flash()
 
 func _on_died(source: Node) -> void:
 	_last_damage_source = source
@@ -237,3 +249,14 @@ func _apply_target(target: Node2D) -> void:
 			movement_component.set_target_position(target_position)
 			return
 	movement_component.clear_target_position()
+
+func _play_hit_flash() -> void:
+	if sprite_2d == null or _is_dead:
+		return
+
+	if _hit_flash_tween != null:
+		_hit_flash_tween.kill()
+
+	sprite_2d.modulate = hit_flash_color
+	_hit_flash_tween = create_tween()
+	_hit_flash_tween.tween_property(sprite_2d, "modulate", _default_sprite_modulate, hit_flash_duration)

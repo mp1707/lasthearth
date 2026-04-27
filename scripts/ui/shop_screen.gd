@@ -17,8 +17,14 @@ func _ready() -> void:
 	for i: int in range(offer_buttons.size()):
 		var button: Button = offer_buttons[i]
 		button.pressed.connect(_on_offer_pressed.bind(i))
+		button.focus_entered.connect(_on_button_focus_entered.bind(i))
+		button.mouse_entered.connect(_on_button_mouse_entered.bind(i))
 	reroll_button.pressed.connect(_on_reroll_pressed)
+	reroll_button.focus_entered.connect(_on_button_focus_entered.bind(offer_buttons.size()))
+	reroll_button.mouse_entered.connect(_on_button_mouse_entered.bind(offer_buttons.size()))
 	close_button.pressed.connect(_on_close_pressed)
+	close_button.focus_entered.connect(_on_button_focus_entered.bind(offer_buttons.size() + 1))
+	close_button.mouse_entered.connect(_on_button_mouse_entered.bind(offer_buttons.size() + 1))
 	visibility_changed.connect(_on_visibility_changed)
 
 	_connect_service()
@@ -67,7 +73,7 @@ func _on_offers_changed(offers: Array[Resource]) -> void:
 		status_label.text = "Waehle ein Angebot"
 
 func _on_placement_started(tower_data: TowerData) -> void:
-	status_label.text = "%s: zum Slot laufen + E" % tower_data.display_name
+	status_label.text = "%s: Slot + E" % tower_data.display_name
 
 func _on_placement_finished() -> void:
 	status_label.text = "Waehle ein Angebot"
@@ -78,17 +84,29 @@ func _on_purchase_failed(reason: String) -> void:
 func _on_offer_pressed(index: int) -> void:
 	if _shop_service == null:
 		return
+	_selected_index = index
 	_shop_service.call("purchase", index)
 
 func _on_reroll_pressed() -> void:
 	if _shop_service == null:
 		return
+	_selected_index = offer_buttons.size()
 	_shop_service.call("reroll")
 
 func _on_close_pressed() -> void:
 	if _shop_service == null:
 		return
+	_selected_index = offer_buttons.size() + 1
 	_shop_service.call("close_shop")
+
+func _on_button_focus_entered(index: int) -> void:
+	_selected_index = index
+
+func _on_button_mouse_entered(index: int) -> void:
+	_selected_index = index
+	var buttons: Array[Button] = _buttons()
+	if index >= 0 and index < buttons.size() and not buttons[index].disabled:
+		buttons[index].grab_focus()
 
 func _on_visibility_changed() -> void:
 	if visible:
@@ -136,6 +154,7 @@ func _select_next_button(direction: int) -> void:
 
 func _activate_selected_button() -> void:
 	var buttons: Array[Button] = _buttons()
+	_sync_selected_index_from_focus(buttons)
 	if _selected_index < 0 or _selected_index >= buttons.size():
 		return
 
@@ -161,6 +180,15 @@ func _focus_selected_button() -> void:
 		return
 
 	buttons[_selected_index].grab_focus()
+
+func _sync_selected_index_from_focus(buttons: Array[Button]) -> void:
+	var focused_button: Button = get_viewport().gui_get_focus_owner() as Button
+	if focused_button == null:
+		return
+
+	var focused_index: int = buttons.find(focused_button)
+	if focused_index >= 0:
+		_selected_index = focused_index
 
 func _buttons() -> Array[Button]:
 	var buttons: Array[Button] = []
