@@ -30,6 +30,7 @@ func setup(hero: Hero, holder: WeaponHolder, data: WeaponData) -> void:
 	super.setup(hero, holder, data)
 	if _hitbox != null and weapon_data != null:
 		_hitbox.damage = weapon_data.base_damage
+		_hitbox.hit_once_per_target = true
 
 func perform_attack(direction: Vector2) -> float:
 	var normalized_direction: Vector2 = direction.normalized()
@@ -44,6 +45,8 @@ func perform_attack(direction: Vector2) -> float:
 	_play_attack_animation()
 	set_physics_process(true)
 	_set_hitbox_enabled(false)
+	if _hitbox != null:
+		_hitbox.clear_damaged_targets()
 	return maxf(0.01, attack_duration)
 
 func _physics_process(delta: float) -> void:

@@ -31,7 +31,7 @@
 - [x] **Phase 13** — HUD, Gold-Drops & Pickup
 - [x] **Phase 14** — Shop (minimal: Turm + Reroll)
 - [x] **Phase 15** — Zweiter Turm (Frost-Totem) + Upgrade-Pfad
-- [ ] **Phase 16** — Zweite Gegner-Variante (Elite-Goblin)
+- [x] **Phase 16** — Zweite Gegner-Variante (Elite-Goblin)
 - [ ] **Phase 17** — Nacht 2 + Modifier-Hook
 - [ ] **Phase 18** — Game-Over / Victory
 - [ ] **Phase 19** — Polish-Pass
@@ -299,11 +299,11 @@ _Bezug: A§10, A§11, G§7._
 **Ziel:** Zweite Variante beweist Data-driven-Ansatz.
 _Bezug: A§5.3, G§9._
 
-- [ ] `data/enemies/goblin_elite.tres` — HP 120, Damage 25, Gold-Drop (5,10), größerer Sprite-Scale
-- [ ] Neue WavePattern `wave_elites_2.tres` — 2 Elite-Goblins
-- [ ] Keine Code-Änderung in `BaseEnemy` nötig — wenn doch, war die Architektur in Phase 7 unsauber, dann dort korrigieren
+- [x] `data/enemies/goblin_elite.tres` — HP 120, Damage 25, Gold-Drop (5,10), größerer Sprite-Scale
+- [x] Neue WavePattern `wave_elites_2.tres` — 2 Elite-Goblins
+- [x] Keine Code-Änderung in `BaseEnemy` nötig — `EnemyData.sprite_scale` ergänzt, damit Varianten weiter über dieselbe Scene laufen
 
-**Spielbar-Check:** Debug-Spawn eines Elite-Goblins → sichtbar größer, deutlich mehr HP, mehr Gold.
+**Spielbar-Check:** [x] Debug-Spawn eines Elite-Goblins → sichtbar größer, deutlich mehr HP, mehr Gold.
 
 ---
 

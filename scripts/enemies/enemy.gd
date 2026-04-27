@@ -16,6 +16,7 @@ signal released(enemy: Enemy)
 @onready var movement_component: EnemyMovementComponent = get_node_or_null("EnemyMovementComponent") as EnemyMovementComponent
 @onready var loot_component: LootComponent = get_node_or_null("LootComponent") as LootComponent
 @onready var state_machine: StateMachine = get_node_or_null("StateMachine") as StateMachine
+@onready var sprite_2d: Sprite2D = get_node_or_null("Sprite2D") as Sprite2D
 
 var _is_dead: bool = false
 var _last_damage_source: Node
@@ -23,10 +24,13 @@ var _retarget_time_left: float = 0.0
 var _pool_managed: bool = false
 var _default_collision_layer: int = 0
 var _default_collision_mask: int = 0
+var _default_sprite_texture: Texture2D
 
 func _ready() -> void:
 	_default_collision_layer = collision_layer
 	_default_collision_mask = collision_mask
+	if sprite_2d != null:
+		_default_sprite_texture = sprite_2d.texture
 	add_to_group("enemy")
 
 	if health_component != null:
@@ -71,6 +75,10 @@ func configure(data: EnemyData, target: Node2D = null) -> void:
 
 	if loot_component != null:
 		loot_component.configure(data.gold_drop, data.xp_drop)
+
+	if sprite_2d != null:
+		sprite_2d.texture = data.sprite_texture if data.sprite_texture != null else _default_sprite_texture
+		sprite_2d.scale = data.sprite_scale
 
 	if state_machine != null and state_machine.has_state(&"SEEKING"):
 		state_machine.transition_to(&"SEEKING")

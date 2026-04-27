@@ -62,6 +62,8 @@ func _try_receive_area_damage(area: Area2D) -> bool:
 		return false
 	if owner_node != null and owner_node.is_ancestor_of(source):
 		return false
+	if not hitbox.can_damage(owner_node):
+		return false
 
 	var amount: float = hitbox.get_damage()
 	_cooldown_left = maxf(0.0, damage_cooldown)
@@ -75,6 +77,7 @@ func _try_receive_area_damage(area: Area2D) -> bool:
 		var bus: EventBusSingleton = get_node("/root/EventBus")
 		bus.damage_dealt.emit(get_parent(), amount, source)
 
+	hitbox.mark_damaged(owner_node)
 	hitbox.damage_applied.emit(get_parent(), amount)
 	return true
 

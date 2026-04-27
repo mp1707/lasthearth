@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/enemy_data.gd" id="1_enemy_data"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/BaseEnemy.tscn" id="2_base_enemy"]
+[ext_resource type="Script" path="res://scripts/resources/target_closest_priority.gd" id="3_targeting"]
+[ext_resource type="Script" path="res://scripts/resources/straight_line.gd" id="4_movement"]
+
+[sub_resource type="Resource" id="Resource_movement"]
+script = ExtResource("4_movement")
+
+[sub_resource type="Resource" id="Resource_targeting"]
+script = ExtResource("3_targeting")
+hero_weight = 1.0
+house_weight = 1.0
+
+[resource]
+script = ExtResource("1_enemy_data")
+id = &"goblin_elite"
+faction = &"goblins"
+variant = 1
+enemy_scene = ExtResource("2_base_enemy")
+max_hp = 120.0
+move_speed = 50.0
+contact_damage = 25.0
+gold_drop = Vector2i(5, 10)
+sprite_scale = Vector2(1.35, 1.35)
+targeting = SubResource("Resource_targeting")
+movement = SubResource("Resource_movement")

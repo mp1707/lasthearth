@@ -14,11 +14,11 @@
 [ext_resource type="Script" uid="uid://curbc3qf6kxh4" path="res://scripts/state_machines/day_night/day_state.gd" id="12_cpsoq"]
 [ext_resource type="Script" uid="uid://btv883nm2qsed" path="res://scripts/state_machines/day_night/night_state.gd" id="13_v2s5n"]
 [ext_resource type="Script" uid="uid://bmg13uhum8o4n" path="res://scripts/state_machines/day_night/game_over_state.gd" id="14_7y25e"]
-[ext_resource type="PackedScene" path="res://scenes/ui/HUD.tscn" id="15_f0d5p"]
-[ext_resource type="Script" path="res://scripts/systems/shop_service.gd" id="16_7rx41"]
+[ext_resource type="PackedScene" uid="uid://c76jdp861iv4" path="res://scenes/ui/HUD.tscn" id="15_f0d5p"]
+[ext_resource type="Script" uid="uid://bhd2iktsp6gea" path="res://scripts/systems/shop_service.gd" id="16_7rx41"]
 [ext_resource type="PackedScene" path="res://scenes/ui/ShopScreen.tscn" id="17_xql35"]
-[ext_resource type="Script" path="res://scripts/systems/tower_placement_ghost.gd" id="18_lxv3w"]
-[ext_resource type="Script" path="res://scripts/systems/upgrade_service.gd" id="19_upgrade_service"]
+[ext_resource type="Script" uid="uid://bqd4sgw41d2g5" path="res://scripts/systems/tower_placement_ghost.gd" id="18_lxv3w"]
+[ext_resource type="Script" uid="uid://e2wxql3warfw" path="res://scripts/systems/upgrade_service.gd" id="19_upgrade_service"]
 
 [node name="Node2D" type="Node2D" unique_id=1396017050]
 y_sort_enabled = true
@@ -52,6 +52,8 @@ position = Vector2(1075, 561)
 
 [node name="EnemyDebugSpawner" type="Node2D" parent="." unique_id=1277043954]
 script = ExtResource("5_earwm")
+enabled = true
+enemy_id = &"goblin_elite"
 
 [node name="BuildSlots" type="Node2D" parent="." unique_id=821789925]
 
@@ -92,11 +94,9 @@ place_on_slot_selected = false
 
 [node name="ShopService" type="Node" parent="." unique_id=530989796]
 script = ExtResource("16_7rx41")
-slot_manager_path = NodePath("../SlotManager")
 
 [node name="UpgradeService" type="Node" parent="." unique_id=340893184]
 script = ExtResource("19_upgrade_service")
-slot_manager_path = NodePath("../SlotManager")
 
 [node name="TowerPlacementGhost" type="Node2D" parent="." unique_id=1460369963]
 script = ExtResource("18_lxv3w")

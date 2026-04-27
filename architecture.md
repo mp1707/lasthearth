@@ -189,6 +189,9 @@ class_name EnemyData extends Resource
 @export var contact_damage: float
 @export var gold_drop: Vector2i        # min, max
 @export var xp_drop: int
+@export_group("Presentation")
+@export var sprite_texture: Texture2D  # optionaler Sprite-Override pro Variante
+@export var sprite_scale: Vector2      # sichtbare Varianten, ohne neue Enemy-Scene
 @export_group("Behavior")
 @export var targeting: TargetingStrategy  # Resource, siehe 6
 @export var abilities: Array[EnemyAbility]
