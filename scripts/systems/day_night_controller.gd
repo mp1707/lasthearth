@@ -21,8 +21,8 @@ func _ready() -> void:
 	var bus: EventBusSingleton = get_node_or_null("/root/EventBus") as EventBusSingleton
 	if bus != null:
 		bus.night_ended.connect(_on_night_ended)
-		bus.hero_died.connect(_on_hero_or_house_died)
-		bus.house_destroyed.connect(_on_hero_or_house_died)
+		bus.hero_died.connect(_on_hero_died)
+		bus.house_destroyed.connect(_on_house_destroyed)
 
 func enter_day() -> void:
 	_resolve_references()
@@ -85,7 +85,7 @@ func enter_game_over(reason: StringName) -> void:
 
 	var game_state: GameState = _game_state()
 	if game_state != null:
-		game_state.is_game_over = true
+		game_state.set_game_over(reason)
 
 	if slot_manager != null:
 		slot_manager.set_slot_highlights(false)
@@ -98,6 +98,7 @@ func enter_game_over(reason: StringName) -> void:
 		shop_stub.visible = false
 
 	print("game_over:", reason)
+	_route_to_end_screen(reason)
 
 func _on_start_night_pressed() -> void:
 	if state_machine == null:
@@ -127,13 +128,25 @@ func _on_night_ended(_night_number: int, outcome: StringName) -> void:
 
 	state_machine.transition_to(&"DAY")
 
-func _on_hero_or_house_died() -> void:
-	_transition_to_game_over(&"defeat")
+func _on_hero_died() -> void:
+	_transition_to_game_over(&"hero_died")
+
+func _on_house_destroyed() -> void:
+	_transition_to_game_over(&"house_destroyed")
 
 func _transition_to_game_over(reason: StringName) -> void:
 	if state_machine == null:
 		return
-	state_machine.transition_to(&"GAME_OVER", {"reason": reason})
+	if not state_machine.transition_to(&"GAME_OVER", {"reason": reason}):
+		enter_game_over(reason)
+
+func _route_to_end_screen(reason: StringName) -> void:
+	var router: SceneRouter = get_node_or_null("/root/SceneRouterSingleton") as SceneRouter
+	if router == null:
+		return
+
+	var route: StringName = &"victory" if reason == &"victory" else &"game_over"
+	router.call_deferred("goto", route)
 
 func _get_night_plan(night_number: int) -> NightPlan:
 	var registry: DataRegistry = get_node_or_null("/root/DataRegistrySingleton") as DataRegistry

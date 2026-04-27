@@ -33,7 +33,7 @@
 - [x] **Phase 15** — Zweiter Turm (Frost-Totem) + Upgrade-Pfad
 - [x] **Phase 16** — Zweite Gegner-Variante (Elite-Goblin)
 - [x] **Phase 17** — Nacht 2 + Modifier-Hook
-- [ ] **Phase 18** — Game-Over / Victory
+- [x] **Phase 18** — Game-Over / Victory
 - [ ] **Phase 19** — Polish-Pass
 
 ---
@@ -327,11 +327,11 @@ _Bezug: A§12, G§9._
 **Ziel:** Klarer End-Zustand sichtbar.
 _Bezug: A§13, G§3._
 
-- [ ] `scenes/ui/GameOverScreen.tscn` — Grund anzeigen („Held gefallen" / „Haus zerstört"), Button „Neustart"
-- [ ] `scenes/ui/VictoryScreen.tscn` — Button „Neu"
-- [ ] `SceneRouter.goto("game")` startet Run frisch (Economy reset, GameState reset)
+- [x] `scenes/ui/GameOverScreen.tscn` — Grund anzeigen („Held gefallen" / „Haus zerstört"), Button „Neustart"
+- [x] `scenes/ui/VictoryScreen.tscn` — Button „Neu"
+- [x] `SceneRouter.goto("game")` startet Run frisch (Economy reset, GameState reset)
 
-**Spielbar-Check:** Held auf 0 HP → Game Over, Neustart funktioniert. Zwei Nächte überlebt → Victory Screen.
+**Spielbar-Check:** [x] Held auf 0 HP → Game Over, Neustart funktioniert. Zwei Nächte überlebt → Victory Screen.
 
 ---
 
