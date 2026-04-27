@@ -33,6 +33,10 @@ func setup(hero: Hero, holder: WeaponHolder, data: WeaponData) -> void:
 		_hitbox.hit_once_per_target = true
 
 func perform_attack(direction: Vector2) -> float:
+	var audio: AudioManager = get_node_or_null("/root/AudioManagerSingleton") as AudioManager
+	if audio != null:
+		audio.play_sfx(&"sword_swing")
+
 	var normalized_direction: Vector2 = direction.normalized()
 	if normalized_direction == Vector2.ZERO:
 		normalized_direction = Vector2.DOWN

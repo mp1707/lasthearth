@@ -19,6 +19,7 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/ShopScreen.tscn" id="17_xql35"]
 [ext_resource type="Script" uid="uid://bqd4sgw41d2g5" path="res://scripts/systems/tower_placement_ghost.gd" id="18_lxv3w"]
 [ext_resource type="Script" uid="uid://e2wxql3warfw" path="res://scripts/systems/upgrade_service.gd" id="19_upgrade_service"]
+[ext_resource type="Script" path="res://scripts/systems/feedback_controller.gd" id="20_feedback"]
 
 [node name="Node2D" type="Node2D" unique_id=1396017050]
 y_sort_enabled = true
@@ -136,6 +137,45 @@ shop_service_path = NodePath("../../ShopService")
 [node name="HUD" parent="." unique_id=784952518 instance=ExtResource("15_f0d5p")]
 hero_health_path = NodePath("../Hero/HealthComponent")
 house_health_path = NodePath("../House/HealthComponent")
+
+[node name="FeedbackController" type="CanvasLayer" parent="."]
+layer = 20
+script = ExtResource("20_feedback")
+
+[node name="DamageNumbers" type="Control" parent="FeedbackController"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="FadeOverlay" type="ColorRect" parent="FeedbackController"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="QuoteLabel" type="Label" parent="FeedbackController/FadeOverlay"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -170.0
+offset_top = -18.0
+offset_right = 170.0
+offset_bottom = 18.0
+grow_horizontal = 2
+grow_vertical = 2
+horizontal_alignment = 1
+autowrap_mode = 3
 
 [node name="DayNightController" type="Node" parent="." unique_id=280253243]
 script = ExtResource("10_w0kxl")

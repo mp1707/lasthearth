@@ -116,6 +116,9 @@ func _on_night_ended(_night_number: int, outcome: StringName) -> void:
 		return
 
 	if outcome != &"victory":
+		var current_state: GameState = _game_state()
+		if current_state != null and current_state.is_game_over:
+			return
 		state_machine.transition_to(&"GAME_OVER", {"reason": outcome})
 		return
 

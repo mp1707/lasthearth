@@ -24,6 +24,10 @@ func collect(collector: Node) -> void:
 	if economy != null:
 		economy.add(value, collector)
 
+	var audio: AudioManager = get_node_or_null("/root/AudioManagerSingleton") as AudioManager
+	if audio != null:
+		audio.play_sfx(&"gold_pickup")
+
 	queue_free()
 
 func _on_body_entered(body: Node2D) -> void:

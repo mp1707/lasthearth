@@ -73,6 +73,8 @@ func _try_receive_area_damage(area: Area2D) -> bool:
 	if _health_component != null:
 		_health_component.take_damage(amount, source)
 
+	_try_apply_knockback(owner_node, source)
+
 	if has_node("/root/EventBus"):
 		var bus: EventBusSingleton = get_node("/root/EventBus")
 		bus.damage_dealt.emit(get_parent(), amount, source)
@@ -80,6 +82,23 @@ func _try_receive_area_damage(area: Area2D) -> bool:
 	hitbox.mark_damaged(owner_node)
 	hitbox.damage_applied.emit(get_parent(), amount)
 	return true
+
+func _try_apply_knockback(owner_node: Node, source: Node) -> void:
+	var owner_2d: Node2D = owner_node as Node2D
+	var source_2d: Node2D = source as Node2D
+	if owner_2d == null or source_2d == null:
+		return
+
+	var weapon: HeroWeapon = source as HeroWeapon
+	if weapon == null or weapon.weapon_data == null:
+		return
+
+	var movement: EnemyMovementComponent = owner_node.get_node_or_null("EnemyMovementComponent") as EnemyMovementComponent
+	if movement == null:
+		return
+
+	var direction: Vector2 = owner_2d.global_position - source_2d.global_position
+	movement.apply_knockback(direction, weapon.weapon_data.knockback)
 
 func _try_receive_body_contact_damage(body: Node2D) -> bool:
 	if invincible or _cooldown_left > 0.0:

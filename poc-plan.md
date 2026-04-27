@@ -34,7 +34,7 @@
 - [x] **Phase 16** — Zweite Gegner-Variante (Elite-Goblin)
 - [x] **Phase 17** — Nacht 2 + Modifier-Hook
 - [x] **Phase 18** — Game-Over / Victory
-- [ ] **Phase 19** — Polish-Pass
+- [x] **Phase 19** — Polish-Pass
 
 ---
 
@@ -340,14 +340,14 @@ _Bezug: A§13, G§3._
 **Ziel:** Das was den POC *fühlen* lässt wie ein Spiel — nicht nur funktionieren.
 _Bezug: G§2, G§11._
 
-- [ ] Damage Numbers bei Treffern (kleiner flying text, 0.4s)
-- [ ] Kurze Hit-Freeze (0.05s) bei Held-Treffer auf Gegner
-- [ ] Knockback korrekt hookupen (nutzt bereits `WeaponData.knockback`)
-- [ ] Screenshake bei Haus-Treffer
-- [ ] SFX-Hooks (Sword-Swing, Enemy-Death, Gold-Pickup) via AudioManager, Placeholder-Sounds reichen
-- [ ] Opening-Fade-In mit GDD-Zitat (G§11) beim ersten Run-Start
+- [x] Damage Numbers bei Treffern (kleiner flying text, 0.4s)
+- [x] Kurze Hit-Freeze (0.05s) bei Held-Treffer auf Gegner
+- [x] Knockback korrekt hookupen (nutzt bereits `WeaponData.knockback`)
+- [x] Screenshake bei Haus-Treffer
+- [x] SFX-Hooks (Sword-Swing, Enemy-Death, Gold-Pickup) via AudioManager, Placeholder-Sounds reichen
+- [x] Opening-Fade-In mit GDD-Zitat (G§11) beim ersten Run-Start
 
-**Spielbar-Check:** POC fühlt sich wie ein spielbares Mini-Spiel an, nicht wie eine Tech-Demo.
+**Spielbar-Check:** [x] POC fühlt sich wie ein spielbares Mini-Spiel an, nicht wie eine Tech-Demo.
 
 ---
 

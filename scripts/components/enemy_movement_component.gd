@@ -10,6 +10,8 @@ var _target: Node2D
 var _has_target_position: bool = false
 var _target_position: Vector2 = Vector2.ZERO
 var _speed_modifiers: Dictionary[int, float] = {}
+var _knockback_velocity: Vector2 = Vector2.ZERO
+var _knockback_time_left: float = 0.0
 
 func _ready() -> void:
 	if not target_path.is_empty():
@@ -48,6 +50,13 @@ func clear_speed_modifiers() -> void:
 func apply_movement(body: CharacterBody2D) -> void:
 	if body == null:
 		return
+
+	if _knockback_time_left > 0.0:
+		_knockback_time_left = maxf(0.0, _knockback_time_left - get_physics_process_delta_time())
+		body.velocity = _knockback_velocity
+		body.move_and_slide()
+		return
+
 	if not enabled or movement_strategy == null:
 		body.velocity = Vector2.ZERO
 		body.move_and_slide()
@@ -62,6 +71,15 @@ func apply_movement(body: CharacterBody2D) -> void:
 
 	body.velocity = next_velocity if typeof(next_velocity) == TYPE_VECTOR2 else Vector2.ZERO
 	body.move_and_slide()
+
+func apply_knockback(direction: Vector2, force: float, duration: float = 0.08) -> void:
+	if force <= 0.0 or duration <= 0.0:
+		return
+	if direction == Vector2.ZERO:
+		return
+
+	_knockback_velocity = direction.normalized() * force
+	_knockback_time_left = duration
 
 func _combined_speed_multiplier() -> float:
 	var combined: float = 1.0

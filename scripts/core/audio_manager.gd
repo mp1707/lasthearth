@@ -2,5 +2,5 @@ extends Node
 class_name AudioManager
 
 func play_sfx(_id: StringName) -> void:
-	# SFX-Routing folgt im Polish-Pass, Stub für Architektur-Vertrag.
-	pass
+	# Placeholder-Hook: echte AudioStreams koennen spaeter hier zentral geroutet werden.
+	print("sfx:", _id)

@@ -119,6 +119,10 @@ func die(killer: Node = null) -> void:
 	if loot_component != null:
 		loot_component.spawn_gold_pickup(global_position, get_parent(), self)
 
+	var audio: AudioManager = get_node_or_null("/root/AudioManagerSingleton") as AudioManager
+	if audio != null:
+		audio.play_sfx(&"enemy_death")
+
 	if has_node("/root/EventBus"):
 		var bus: EventBusSingleton = get_node("/root/EventBus")
 		bus.enemy_died.emit(self, final_killer)
